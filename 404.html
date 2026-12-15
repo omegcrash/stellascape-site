@@ -19,14 +19,14 @@
   <meta name="twitter:description" content="Mint your 3D Personal Familiar beneath your birth sky, explore 133+ real NASA &amp; Gaia worlds, and ride the music-reactive M² Ship of the Imagination.">
   <meta name="twitter:image" content="https://www.stellascape.online/og-preview.jpg">
   <style>html,body{margin:0;padding:0;background:#03050b;color:#e8ecf8;overflow:hidden;}</style>
-  <script type="module" crossorigin src="./assets/main-iR7cF8fK.js"></script>
+  <script type="module" crossorigin src="./assets/main-C8WzOdLy.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/constants-CCnRpzce.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module-Dt-uI6sg.js">
   <link rel="modulepreload" crossorigin href="./assets/astronomy-ClThXhbE.js">
   <link rel="modulepreload" crossorigin href="./assets/nightSky-YUnetZ3l.js">
   <link rel="modulepreload" crossorigin href="./assets/operators-6-SSf_ff.js">
-  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-CwB8C6eZ.js">
-  <link rel="modulepreload" crossorigin href="./assets/starStories-YC0-6B2e.js">
+  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-Cpdlt3xG.js">
+  <link rel="modulepreload" crossorigin href="./assets/starStories-Dl5vi2FX.js">
   <link rel="modulepreload" crossorigin href="./assets/starfield-DtVEOOeE.js">
   <link rel="modulepreload" crossorigin href="./assets/solarBodies-B7kHVi1y.js">
   <link rel="modulepreload" crossorigin href="./assets/texturesManifest-DCFk3to2.js">
@@ -36,7 +36,7 @@
   <link rel="modulepreload" crossorigin href="./assets/terrestrialSurfaces-BaBaqxRL.js">
   <link rel="modulepreload" crossorigin href="./assets/milkyWayWormhole-LwB41v7T.js">
   <link rel="modulepreload" crossorigin href="./assets/nasaCatalog-B4P-ZVlv.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-BdkhChfu.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-oV0hPISA.css">
 </head>
 <body>
 <div id="container"></div>
@@ -361,22 +361,24 @@
   .sky-pop-meta { font-size:10px; color:#9db4d8; white-space:nowrap; }
 </style>
 <!-- Unified Backyard Planetarium Console (Single Clean Row — Replaces Stacked Orrery Bar!) -->
+<!-- Whisper-Subtle Mobile Zen / Pure Sky Toggle (hides all chrome to 0 on tap; subtle 30% restore dot in bare mode!) -->
+<button id="mobile-zen-btn" type="button" class="mobile-zen-btn" title="Pure Sky · Hide / Show UI" aria-label="Toggle Pure Sky minimal view">◐</button>
 <div id="night-sky-bar" style="display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:24;gap:5px;padding:6px 10px;border-radius:999px;background:rgba(7,10,20,0.90);border:1px solid rgba(var(--brass-rgb),0.44);box-shadow:0 12px 36px rgba(0,0,0,0.72);backdrop-filter:blur(14px);align-items:center;flex-wrap:nowrap;max-width:calc(100vw - 24px);">
-  <span style="position:relative;display:inline-flex;align-items:center;">
+  <span class="sky-bar-desktop-only" style="position:relative;display:inline-flex;align-items:center;">
     <input id="sky-city-search" type="search" placeholder="City or lat, lon…" aria-label="Search observer city or coordinates" style="width:128px;background:rgba(14,20,34,0.92);color:#eef4ff;border:1px solid rgba(var(--brass-rgb),0.36);border-radius:999px;padding:4px 9px;font:500 11px system-ui,sans-serif;">
     <div id="sky-city-results" class="sky-pop-list"></div>
   </span>
   <select id="sky-city" aria-label="Preset Observatories" style="display:none;"></select>
-  <button id="sky-gps" class="chip-btn" style="padding:4px 7px;font-size:11px;border-radius:999px;color:#8ceeff;" title="Use your device GPS coordinates">◎</button>
-  <span style="position:relative;display:inline-flex;align-items:center;">
+  <button id="sky-gps" class="chip-btn sky-bar-desktop-only" style="padding:4px 7px;font-size:11px;border-radius:999px;color:#8ceeff;" title="Use your device GPS coordinates">◎</button>
+  <span class="sky-bar-desktop-only" style="position:relative;display:inline-flex;align-items:center;">
     <input id="sky-find" type="search" placeholder="Find star, Moon, ISS…" aria-label="Find and slew to sky target" style="width:130px;background:rgba(14,20,34,0.92);color:#eef4ff;border:1px solid rgba(124,248,223,0.32);border-radius:999px;padding:4px 9px;font:500 11px system-ui,sans-serif;">
     <div id="sky-find-results" class="sky-pop-list"></div>
   </span>
-  <span style="width:1px;height:18px;background:rgba(255,255,255,0.14);margin:0 1px;flex-shrink:0;"></span>
-  <button id="sky-play-btn" class="chip-btn" style="padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;" title="Play / Pause sky clock (Space)">⏸</button>
-  <button id="sky-tonight" class="chip-btn" style="padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;">Tonight</button>
-  <button id="sky-now" class="chip-btn" style="padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;">Live</button>
-  <span style="width:1px;height:18px;background:rgba(255,255,255,0.14);margin:0 1px;flex-shrink:0;"></span>
+  <span class="sky-bar-desktop-only" style="width:1px;height:18px;background:rgba(255,255,255,0.14);margin:0 1px;flex-shrink:0;"></span>
+  <button id="sky-play-btn" class="chip-btn sky-bar-desktop-only" style="padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;" title="Play / Pause sky clock (Space)">⏸</button>
+  <button id="sky-tonight" class="chip-btn sky-bar-desktop-only" style="padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;">Tonight</button>
+  <button id="sky-now" class="chip-btn sky-bar-desktop-only" style="padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;">Live</button>
+  <span class="sky-bar-desktop-only" style="width:1px;height:18px;background:rgba(255,255,255,0.14);margin:0 1px;flex-shrink:0;"></span>
   <button id="sky-layers-btn" class="chip-btn" style="padding:4px 9px;font-size:11px;border-radius:999px;white-space:nowrap;color:#d6e4ff;" title="Sky Overlays, Clock Rate, Bortle Skyglow, Satellites, Eclipses & Red Night Vision">☰ Sky ▾</button>
   <button id="sky-ipt-show-btn" class="chip-btn" style="padding:4px 10px;font-size:11px;border-radius:999px;white-space:nowrap;border-color:rgba(var(--fam-heart-rgb, 124, 248, 223),0.55);color:var(--verd);background:rgba(var(--fam-heart-rgb, 46, 160, 180),0.14);" title="Free Built-In IPT Planetarium Light Show — 3D Real-Star Platonic Polyhedra, Keplerian Aspects & Familiar Conductor">✦ IPT Show</button>
   <button id="sky-m2-suite-btn" class="chip-btn on" style="padding:4px 10px;font-size:11px;border-radius:999px;white-space:nowrap;border-color:rgba(var(--brass-rgb),0.62);color:var(--brass);background:rgba(var(--brass-rgb),0.16);" title="M² Field & Topology — Familiar Design Key, Plate/Torus/Sphere Fold, Tilings & Horizon Biomes">✦ Field</button>
@@ -391,6 +393,16 @@
       <button id="sky-hide-ui-btn" type="button" class="chip-btn" style="padding:2px 7px;font-size:10px;" title="Hide UI for clean view (H)">◐ Hide UI</button>
       <button id="sky-help-btn" type="button" class="chip-btn" style="padding:2px 7px;font-size:10px;" title="Shortcuts & Credits">?</button>
       <button id="sky-layers-close" type="button" style="background:none;border:none;color:#a8b0c4;cursor:pointer;font-size:14px;padding:0 2px;">✕</button>
+    </div>
+  </div>
+  <!-- Mobile-Only Quick Sky Clock & GPS Bar (reclaims full sky width on phones!) -->
+  <div id="sky-mobile-quick" class="sky-mobile-only" style="display:none;flex-direction:column;gap:6px;padding:6px 8px;border-radius:8px;background:rgba(14,20,34,0.88);border:1px solid rgba(var(--brass-rgb),0.24);">
+    <div id="sky-mobile-clock" style="font:500 11px ui-monospace,Consolas,monospace;color:#f2e2b8;text-align:center;"></div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;">
+      <button id="sky-m-gps" type="button" class="chip-btn" style="padding:4px 9px;font-size:11px;color:#8ceeff;">◎ My Sky (GPS)</button>
+      <button id="sky-m-play" type="button" class="chip-btn" style="padding:4px 9px;font-size:11px;">⏸ Pause</button>
+      <button id="sky-m-tonight" type="button" class="chip-btn" style="padding:4px 9px;font-size:11px;">Tonight</button>
+      <button id="sky-m-live" type="button" class="chip-btn" style="padding:4px 9px;font-size:11px;">Live</button>
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:8px;background:rgba(14,20,34,0.85);border:1px solid rgba(124,248,223,0.18);">
@@ -653,6 +665,19 @@
   <div id="cave-offer-view" style="display:none;">
     <div id="cave-offer-prompt" style="font:italic 14px/1.55 Georgia,serif;color:rgba(232,236,246,0.82);margin-bottom:12px;"></div>
     <div id="cave-offers-row" style="display:flex;flex-direction:column;max-width:590px;margin:0 auto;"></div>
+    <div id="cave-passport-wrap" style="margin-top:8px;">
+      <button id="cave-passport-toggle" type="button" style="background:none;border:none;color:rgba(166,196,238,0.72);font:500 11px system-ui,sans-serif;letter-spacing:0.04em;cursor:pointer;padding:4px 8px;">✦ Returning traveler? Restore Familiar Passport</button>
+      <div id="cave-passport-box" style="display:none;max-width:500px;margin:8px auto 0;padding:10px 12px;border-radius:10px;background:rgba(8,12,24,0.92);border:1px solid rgba(255,216,142,0.28);text-align:left;">
+        <div style="font:500 11px/1.4 system-ui,sans-serif;color:#c9d8f0;margin-bottom:7px;">Load a saved <code>.stellascape.json</code> Passport file or paste a <code>STL-PASS-1:…</code> code to bring your Familiar straight back:</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <input id="cave-passport-paste" type="text" placeholder="Paste STL-PASS-1:… code" style="flex:1;min-width:160px;padding:5px 8px;border-radius:6px;background:rgba(16,22,36,0.96);color:#f5eedc;border:1px solid rgba(255,214,136,0.32);font:500 11px ui-monospace,Consolas,monospace;">
+          <button id="cave-passport-apply" type="button" class="chip-btn on" style="padding:5px 10px;font-size:11px;color:#ffe6a8;">Restore</button>
+          <button id="cave-passport-file-btn" type="button" class="chip-btn" style="padding:5px 9px;font-size:11px;">↑ File</button>
+          <input id="cave-passport-file" type="file" accept=".json,application/json,.txt" style="display:none;">
+        </div>
+        <div id="cave-passport-msg" style="font:500 10.5px system-ui,sans-serif;color:#7cf8df;margin-top:6px;"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Phase B & C: Living Shadow/Flame Cinema + Illuminated Words + Clear Two-Choice Fork -->
@@ -751,8 +776,29 @@
       </div>
     </div>
   </div>
-  <!-- Quiet Minimized Accordions: Voice/Tier & TISM Federated Identity (zero clutter until opened!) -->
+  <!-- Quiet Minimized Accordions: Voice/Tier, Familiar Passport & TISM Federated Identity (zero clutter until opened!) -->
   <div style="flex-shrink:0;display:flex;flex-direction:column;gap:5px;">
+    <!-- Collapsible Familiar Passport (Cross-Device & Browser-Safe Backup/Restore) -->
+    <div style="padding:6px 9px;border-radius:8px;background:rgba(13,18,30,0.78);border:1px solid rgba(255,216,142,0.18);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <span style="font:500 10px system-ui,sans-serif;color:#9eb6de;">Passport: <strong style="color:#7cf8df;">Auto-Backed Up</strong></span>
+        <button id="cj-passport-toggle" type="button" class="chip-btn" style="padding:1px 7px;font-size:9.5px;color:#ffe4a4;">Save / Transfer ▾</button>
+      </div>
+      <div id="cj-passport-body" style="display:none;margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.08);flex-direction:column;gap:6px;">
+        <div style="font:400 10px/1.4 system-ui,sans-serif;color:#a8bddc;">Carry your minted Familiar, 5 Looks, tattoos, Birth Sky &amp; Field Journal across devices or browsers:</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button id="cj-passport-save" type="button" class="chip-btn on" style="padding:3px 8px;font-size:10px;color:#ffe6a8;">⬇ Save Passport</button>
+          <button id="cj-passport-copy" type="button" class="chip-btn" style="padding:3px 8px;font-size:10px;color:#7cf8df;">📋 Copy Code</button>
+          <button id="cj-passport-file-btn" type="button" class="chip-btn" style="padding:3px 8px;font-size:10px;">⬆ Load File</button>
+          <input id="cj-passport-file" type="file" accept=".json,application/json,.txt" style="display:none;">
+        </div>
+        <div style="display:flex;gap:5px;align-items:center;">
+          <input id="cj-passport-paste" type="text" placeholder="Paste STL-PASS-1:… code to restore" style="flex:1;min-width:0;padding:4px 7px;border-radius:6px;background:rgba(16,22,36,0.96);color:#f5eedc;border:1px solid rgba(255,214,136,0.28);font:500 10px ui-monospace,Consolas,monospace;">
+          <button id="cj-passport-restore-btn" type="button" class="chip-btn" style="padding:4px 8px;font-size:10px;color:#ffe4a4;">Restore</button>
+        </div>
+        <div id="cj-passport-msg" style="font:500 10px system-ui,sans-serif;color:#7cf8df;"></div>
+      </div>
+    </div>
     <!-- Collapsible Companion Tier & Voice Strip -->
     <div style="padding:6px 9px;border-radius:8px;background:rgba(13,18,30,0.78);border:1px solid rgba(255,216,142,0.16);">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
