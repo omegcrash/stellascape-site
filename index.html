@@ -19,14 +19,14 @@
   <meta name="twitter:description" content="Mint your 3D Personal Familiar beneath your birth sky, explore 133+ real NASA &amp; Gaia worlds, and ride the music-reactive M² Ship of the Imagination.">
   <meta name="twitter:image" content="https://www.stellascape.online/og-preview.jpg">
   <style>html,body{margin:0;padding:0;background:#03050b;color:#e8ecf8;overflow:hidden;}</style>
-  <script type="module" crossorigin src="./assets/main-QO6ghvow.js"></script>
+  <script type="module" crossorigin src="./assets/main-BPqPQdy3.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/constants-CCnRpzce.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module-ClO8l6ZV.js">
   <link rel="modulepreload" crossorigin href="./assets/astronomy-ClThXhbE.js">
-  <link rel="modulepreload" crossorigin href="./assets/nightSky-CH0TEsr5.js">
-  <link rel="modulepreload" crossorigin href="./assets/operators-D0iP0YDH.js">
-  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-C5NLsV9L.js">
-  <link rel="modulepreload" crossorigin href="./assets/starStories-DcXY4VkZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/nightSky-Dp12qOg3.js">
+  <link rel="modulepreload" crossorigin href="./assets/operators-QMQCx1ob.js">
+  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-B5bubGZD.js">
+  <link rel="modulepreload" crossorigin href="./assets/starStories-Clivb3zQ.js">
   <link rel="modulepreload" crossorigin href="./assets/starfield-DtVEOOeE.js">
   <link rel="modulepreload" crossorigin href="./assets/solarBodies-BkLDsldQ.js">
   <link rel="modulepreload" crossorigin href="./assets/texturesManifest-DCFk3to2.js">
@@ -316,7 +316,7 @@
   body.bare #mw-filter-bar, body.bare #orbital-theater-bar, body.bare #night-sky-bar, body.bare #sky-layers-pop, body.bare #m2-suite-drawer, body.bare #familiar-show-card, body.bare #atlas-node-card, body.bare #star-stories-drawer, body.bare #star-story-caption, body.bare #cave-dock, body.bare #cave-menu-wrap, body.bare #companion-journal-drawer { display: none !important; }
   body.cave-mode #ticker, body.cave-mode #top, body.cave-mode #form, body.cave-mode #date, body.cave-mode #drive, body.cave-mode #bar, body.cave-mode #hud, body.cave-mode #bottom-bar { display: none !important; opacity: 0 !important; }
   /* Clean Observatory Brand Layout in Backyard Night Sky (?system=sky): centered Zone 2 header + zero collisions! */
-  body.sky-mode #form, body.sky-mode #drive { display: none !important; }
+  body.sky-mode #form, body.sky-mode #drive, body.sky-mode #mooninfo { display: none !important; }
   body.sky-mode #bar { display: none !important; }
   body.sky-mode #panel {
     bottom: 66px !important;
@@ -327,10 +327,19 @@
   body.sky-mode #date {
     display: inline-block;
     white-space: nowrap;
+    pointer-events: auto;
+    cursor: pointer;
     font: 500 12px/1.25 ui-monospace, Consolas, monospace !important; letter-spacing: 0.05em !important;
     color: rgba(242, 230, 198, 0.94) !important; background: rgba(7, 10, 20, 0.80);
-    border: 1px solid rgba(var(--brass-rgb), 0.34); padding: 6px 14px; border-radius: 999px;
+    border: 1px solid rgba(var(--brass-rgb), 0.38); padding: 6px 14px; border-radius: 999px;
     backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.44);
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  body.sky-mode #date::after { content: ' ▾'; opacity: 0.65; font-size: 10px; }
+  body.sky-mode #date:hover {
+    border-color: rgba(var(--brass-rgb), 0.78);
+    background: rgba(14, 20, 36, 0.92);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.56), 0 0 14px rgba(var(--brass-rgb), 0.22);
   }
   body.sky-mode #atlas-bar { gap: 6px; }
   body.sky-mode .atlas-pill { padding: 6px 11px; font-size: 12px; }
@@ -382,6 +391,7 @@
   </span>
   <span class="sky-bar-desktop-only" style="width:1px;height:18px;background:rgba(255,255,255,0.14);margin:0 1px;flex-shrink:0;"></span>
   <button id="sky-play-btn" class="chip-btn sky-bar-desktop-only" style="padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;" title="Play / Pause sky clock (Space)">⏸</button>
+  <button id="sky-date-btn" class="chip-btn sky-bar-desktop-only" style="padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;color:#ffe29c;border-color:rgba(var(--brass-rgb),0.45);" title="Jump to any Date &amp; Time (Birth Night, Historical Sky, or Future)">📅 Date</button>
   <button id="sky-tonight" class="chip-btn sky-bar-desktop-only" style="padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;">Tonight</button>
   <button id="sky-now" class="chip-btn sky-bar-desktop-only" style="padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;">Live</button>
   <span class="sky-bar-desktop-only" style="width:1px;height:18px;background:rgba(255,255,255,0.14);margin:0 1px;flex-shrink:0;"></span>
@@ -401,14 +411,37 @@
       <button id="sky-layers-close" type="button" style="background:none;border:none;color:#a8b0c4;cursor:pointer;font-size:14px;padding:0 2px;">✕</button>
     </div>
   </div>
-  <!-- Mobile-Only Quick Sky Clock & GPS Bar (reclaims full sky width on phones!) -->
+  <!-- Mobile-Only Quick Sky Clock, City Search & GPS Bar (reclaims full sky width on phones!) -->
   <div id="sky-mobile-quick" class="sky-mobile-only" style="display:none;flex-direction:column;gap:6px;padding:6px 8px;border-radius:8px;background:rgba(14,20,34,0.88);border:1px solid rgba(var(--brass-rgb),0.24);">
     <div id="sky-mobile-clock" style="font:500 11px ui-monospace,Consolas,monospace;color:#f2e2b8;text-align:center;"></div>
+    <div style="position:relative;display:flex;gap:5px;align-items:center;">
+      <input id="sky-m-city-search" type="search" placeholder="City or lat, lon…" aria-label="Search observer city or coordinates" style="flex:1;min-width:0;background:rgba(8,12,24,0.94);color:#eef4ff;border:1px solid rgba(var(--brass-rgb),0.36);border-radius:999px;padding:4px 10px;font:500 11px system-ui,sans-serif;">
+      <button id="sky-m-gps" type="button" class="chip-btn" style="padding:4px 9px;font-size:11px;color:#8ceeff;white-space:nowrap;">◎ GPS</button>
+      <div id="sky-m-city-results" class="sky-pop-list" style="bottom:auto;top:calc(100% + 4px);left:0;right:0;min-width:0;"></div>
+    </div>
     <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;">
-      <button id="sky-m-gps" type="button" class="chip-btn" style="padding:4px 9px;font-size:11px;color:#8ceeff;">◎ My Sky (GPS)</button>
       <button id="sky-m-play" type="button" class="chip-btn" style="padding:4px 9px;font-size:11px;">⏸ Pause</button>
       <button id="sky-m-tonight" type="button" class="chip-btn" style="padding:4px 9px;font-size:11px;">Tonight</button>
       <button id="sky-m-live" type="button" class="chip-btn" style="padding:4px 9px;font-size:11px;">Live</button>
+    </div>
+  </div>
+  <!-- Date & Time Picker (Observer Local Clock — Real VSOP87 / IAU Precession / LST Sky!) -->
+  <div id="sky-datetime-card" style="display:flex;flex-direction:column;gap:6px;padding:7px 9px;border-radius:8px;background:rgba(14,20,34,0.88);border:1px solid rgba(var(--brass-rgb),0.34);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+      <span style="font:600 10px system-ui,sans-serif;letter-spacing:0.10em;text-transform:uppercase;color:#ffd27a;">Sky Date &amp; Time</span>
+      <span id="sky-tz-badge" style="font:600 10px ui-monospace,Consolas,monospace;color:#9efce8;">UTC−10</span>
+    </div>
+    <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+      <input id="sky-date-input" type="date" aria-label="Choose sky date in observer local time" style="flex:1.25;min-width:130px;background:rgba(8,12,24,0.94);color:#fff6de;border:1px solid rgba(var(--brass-rgb),0.42);border-radius:7px;padding:4px 8px;font:500 11.5px ui-monospace,Consolas,monospace;color-scheme:dark;">
+      <input id="sky-time-input" type="time" aria-label="Choose sky time in observer local time" style="flex:0.85;min-width:96px;background:rgba(8,12,24,0.94);color:#fff6de;border:1px solid rgba(124,248,223,0.38);border-radius:7px;padding:4px 8px;font:500 11.5px ui-monospace,Consolas,monospace;color-scheme:dark;">
+    </div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+      <button id="sky-step-m1d" type="button" class="chip-btn" style="padding:3px 7px;font-size:10px;" title="Step backward 1 day">−1d</button>
+      <button id="sky-step-m1h" type="button" class="chip-btn" style="padding:3px 7px;font-size:10px;" title="Step backward 1 hour">−1h</button>
+      <button id="sky-step-p1h" type="button" class="chip-btn" style="padding:3px 7px;font-size:10px;" title="Step forward 1 hour">+1h</button>
+      <button id="sky-step-p1d" type="button" class="chip-btn" style="padding:3px 7px;font-size:10px;" title="Step forward 1 day">+1d</button>
+      <button id="sky-rev-btn" type="button" class="chip-btn" style="padding:3px 8px;font-size:10px;margin-left:auto;" title="Reverse sky clock direction">◀ Rev</button>
+      <button id="sky-birth-btn" type="button" class="chip-btn" style="display:none;padding:3px 8px;font-size:10px;color:#ffe29c;border-color:rgba(var(--brass-rgb),0.48);" title="Jump to your minted Personal Familiar's birth sky &amp; city">✦ Birth Sky</button>
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:8px;background:rgba(14,20,34,0.85);border:1px solid rgba(124,248,223,0.18);">
@@ -761,7 +794,10 @@
   <div style="flex-shrink:0;padding:7px 9px;border-radius:9px;background:rgba(12,17,30,0.86);border:1px solid rgba(var(--brass-rgb),0.22);display:flex;flex-direction:column;gap:6px;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
       <div id="cj-look-slots" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;"></div>
-      <button id="cj-forge-toggle" type="button" class="chip-btn" style="padding:2px 8px;font-size:9.5px;white-space:nowrap;color:#ffe4a4;border-color:rgba(255,214,132,0.36);">✦ Forge ▾</button>
+      <div style="display:flex;align-items:center;gap:4px;">
+        <button id="cj-avatar-sync" type="button" class="chip-btn" title="Export your live 3D forged Familiar as a 512×512 PNG profile pic (syncs directly to TISM in Studio)" style="padding:2px 8px;font-size:9.5px;white-space:nowrap;color:#8cf6e4;border-color:rgba(124,248,223,0.34);">◈ Avatar Pic</button>
+        <button id="cj-forge-toggle" type="button" class="chip-btn" style="padding:2px 8px;font-size:9.5px;white-space:nowrap;color:#ffe4a4;border-color:rgba(255,214,132,0.36);">✦ Forge ▾</button>
+      </div>
     </div>
     <div id="cj-forge-body" style="display:none;flex-direction:column;gap:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.08);">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
