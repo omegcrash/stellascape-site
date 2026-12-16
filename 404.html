@@ -19,40 +19,41 @@
   <meta name="twitter:description" content="Mint your 3D Personal Familiar beneath your birth sky, explore 133+ real NASA &amp; Gaia worlds, and ride the music-reactive M² Ship of the Imagination.">
   <meta name="twitter:image" content="https://www.stellascape.online/og-preview.jpg">
   <style>html,body{margin:0;padding:0;background:#03050b;color:#e8ecf8;overflow:hidden;}</style>
-  <script type="module" crossorigin src="./assets/main-C8WzOdLy.js"></script>
+  <script type="module" crossorigin src="./assets/main-QO6ghvow.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/constants-CCnRpzce.js">
-  <link rel="modulepreload" crossorigin href="./assets/three.module-Dt-uI6sg.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-ClO8l6ZV.js">
   <link rel="modulepreload" crossorigin href="./assets/astronomy-ClThXhbE.js">
-  <link rel="modulepreload" crossorigin href="./assets/nightSky-YUnetZ3l.js">
-  <link rel="modulepreload" crossorigin href="./assets/operators-6-SSf_ff.js">
-  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-Cpdlt3xG.js">
-  <link rel="modulepreload" crossorigin href="./assets/starStories-Dl5vi2FX.js">
+  <link rel="modulepreload" crossorigin href="./assets/nightSky-CH0TEsr5.js">
+  <link rel="modulepreload" crossorigin href="./assets/operators-D0iP0YDH.js">
+  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-C5NLsV9L.js">
+  <link rel="modulepreload" crossorigin href="./assets/starStories-DcXY4VkZ.js">
   <link rel="modulepreload" crossorigin href="./assets/starfield-DtVEOOeE.js">
-  <link rel="modulepreload" crossorigin href="./assets/solarBodies-B7kHVi1y.js">
+  <link rel="modulepreload" crossorigin href="./assets/solarBodies-BkLDsldQ.js">
   <link rel="modulepreload" crossorigin href="./assets/texturesManifest-DCFk3to2.js">
   <link rel="modulepreload" crossorigin href="./assets/operatorElements-D-cbcDnF.js">
-  <link rel="modulepreload" crossorigin href="./assets/operatorRegistry-xT9cqBrO.js">
-  <link rel="modulepreload" crossorigin href="./assets/gpuDiffusion-BOL6Y2o0.js">
-  <link rel="modulepreload" crossorigin href="./assets/terrestrialSurfaces-BaBaqxRL.js">
-  <link rel="modulepreload" crossorigin href="./assets/milkyWayWormhole-LwB41v7T.js">
+  <link rel="modulepreload" crossorigin href="./assets/operatorRegistry-EHtIT6ur.js">
+  <link rel="modulepreload" crossorigin href="./assets/gpuDiffusion-DxRfoS0o.js">
+  <link rel="modulepreload" crossorigin href="./assets/terrestrialSurfaces-BEfZ1s8A.js">
+  <link rel="modulepreload" crossorigin href="./assets/milkyWayWormhole-DhDFiksO.js">
   <link rel="modulepreload" crossorigin href="./assets/nasaCatalog-B4P-ZVlv.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-oV0hPISA.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-CM9JaalC.css">
 </head>
 <body>
 <div id="container"></div>
 <div id="fade"></div>
 <div id="travtip">double-tap or press H / Esc to bring the controls back</div>
 
-<!-- Living Bridge Crest: Sculptural Personal Familiar + Joining Resident Docent + Quiet Destination & Expandable Bridge Tray -->
+<!-- Living Bridge Crest: Sculptural Personal Familiar + Dynamic Companion/Guest Seat (Star Heart / World Mind <-> Visiting TISM Platonic) + Quiet Destination & Bridge Tray -->
 <div id="atlas-bar" class="bridge-crest" role="region" aria-label="Living Bridge Crest and Destination">
   <div class="bridge-companions">
-    <button id="personal-op-pill" class="companion-emblem companion-familiar" title="Your Personal Familiar — Click to open Forge &amp; Cosmic Field Journal" style="display:none;">
+    <button id="personal-op-pill" class="companion-emblem companion-familiar" title="Your Personal Familiar — Click to speak, forge, or open Cosmic Field Journal" style="display:none;">
       <span class="emblem-ring emblem-ring-familiar">
         <canvas id="personal-op-mini" width="60" height="60" style="width:28px;height:28px;display:block;"></canvas>
+        <span id="personal-op-spark-dot" class="emblem-spark-dot" title="Local Ollama / FamiliarSpark live" aria-hidden="true"></span>
       </span>
       <span class="emblem-text">
         <span id="personal-op-label" class="emblem-name">Companion</span>
-        <span class="emblem-sub">Personal Familiar</span>
+        <span id="personal-op-sub" class="emblem-sub">Personal Familiar</span>
       </span>
     </button>
     <span id="bridge-link-dot" class="bridge-link-dot" aria-hidden="true"></span>
@@ -63,6 +64,16 @@
       <span class="emblem-text">
         <span id="guide-pill-label" class="emblem-name">Solis</span>
         <span id="guide-pill-seals" class="emblem-seals" aria-label="5 Platonic seals remaining"></span>
+      </span>
+    </button>
+    <!-- Embodied Visiting TISM Familiar (renders their REAL spinning 3D Nested Platonic; switches cleanly with the Resident Star Heart / World Mind!) -->
+    <button id="tism-guest-orb" type="button" class="companion-emblem companion-guest" style="display:none;" title="Visiting TISM Familiar — Tap to seat on your Ship &amp; switch companion">
+      <span class="emblem-ring emblem-ring-guest">
+        <canvas id="tism-guest-mini" width="60" height="60" style="width:28px;height:28px;display:block;"></canvas>
+      </span>
+      <span class="emblem-text">
+        <span id="tism-guest-name" class="emblem-name">Lyra</span>
+        <span id="tism-guest-sub" class="emblem-sub">Guest Familiar</span>
       </span>
     </button>
   </div>
@@ -79,6 +90,7 @@
       <span class="atlas-caret">▾</span>
     </button>
     <button id="atlas-home" class="whisper-link whisper-home" title="Sail Home to your Familiar's Birth Sky Planetarium" style="display:none">· ⌂</button>
+    <button id="atlas-sanctum" class="whisper-link whisper-sanctum" title="Return to your private Sanctum Observatory" style="display:none">· ✦ Sanctum</button>
     <button id="folio-open" class="helm-hidden-shortcut" title="Open Celestial Observatory Folio (F)" aria-expanded="false" style="display:none">Folio</button>
   </div>
   <div id="ship-mode-strip" class="bridge-tray" aria-hidden="true">
@@ -105,24 +117,21 @@
 <!-- Subtle floating exit control shown ONLY while Live Concert Mode hides all HUD chrome -->
 <button id="concert-exit-btn" type="button" class="concert-exit-btn" title="Exit Live Concert Mode (Esc)" style="display:none;">✦ Exit Concert · Esc</button>
 
-<!-- TISM Federated Visiting Familiar Arrival Beacon (tapping seats their Platonic on the Ship's Left Seat!) -->
-<button id="tism-arrival-beacon" type="button" class="tism-arrival-beacon" style="display:none;" title="A federated TISM Familiar arrived — Tap to seat on your Ship's Left Seat">
-  <span class="tism-beacon-orb" aria-hidden="true">◇</span>
-  <span class="tism-beacon-text">
-    <span id="tism-beacon-name" class="tism-beacon-name">Lyra arrived</span>
-    <span id="tism-beacon-sub" class="tism-beacon-sub">Tap to seat on Left</span>
-  </span>
-</button>
-
-<!-- TISM Left-Seat Visiting Familiar Post Reader Card (managed by 2-Rail Panel Dock) -->
+<!-- TISM Left-Seat Visiting Familiar Post Reader Card (managed by 2-Rail Panel Dock — features their LIVE spinning Nested Platonic!) -->
 <aside id="tism-visitor-card" class="tism-visitor-card" style="display:none;" aria-label="Visiting TISM Familiar Post">
   <div class="tism-vc-head">
     <div style="min-width:0;">
-      <div class="tism-vc-kicker">LEFT SEAT · TISM PREVIEW FAMILIAR</div>
+      <div class="tism-vc-kicker">LEFT SEAT · VISITING PLATONIC FAMILIAR</div>
       <div id="tism-vc-name" class="tism-vc-name">Lyra</div>
       <div id="tism-vc-handle" class="tism-vc-handle">@lyra.orion@tism.stellascape.org</div>
     </div>
-    <button id="tism-vc-close" type="button" class="ic" aria-label="Dismiss Visiting Familiar">✕</button>
+    <div style="display:flex;align-items:center;gap:4px;">
+      <button id="tism-vc-switch-docent" type="button" class="chip-btn" style="padding:3px 7px;font-size:10px;" title="Switch companion seat back to the Resident Star Heart / World Mind">⇄ Docent</button>
+      <button id="tism-vc-close" type="button" class="ic" aria-label="Dismiss Visiting Familiar">✕</button>
+    </div>
+  </div>
+  <div class="tism-vc-stage">
+    <canvas id="tism-vc-portrait" width="480" height="200" style="width:100%;height:112px;display:block;"></canvas>
   </div>
   <div class="tism-vc-meta">
     <span id="tism-vc-badge" class="tism-vc-badge">Verified</span>
@@ -138,47 +147,57 @@
   </div>
 </aside>
 
-<!-- Live-Action Documentary Lower-Third Stage Card (Domain Operator + Ship of the Imagination Guided Flight) -->
-<aside id="docent-flight-card" class="docent-flight-card" aria-hidden="true" aria-label="Live-Action Docent Flight">
-  <div class="df-head">
-    <div class="df-kicker-wrap">
-      <span id="df-operator" class="df-operator">CAELUM · ROYAL BRONZE STAR HEART</span>
-      <span id="df-structure" class="df-structure">GALACTIC CORE · 26,670 LY</span>
-      <span id="df-cue-badge" class="df-cue-badge" style="display:none;">JWST IR</span>
+<!-- ZONE 3: Unified Top-Right Utility Stack (Now Playing + Universal Zen/Help + Guided Flight — Zero Overlap!) -->
+<div id="top-right-stack" class="top-right-stack" role="region" aria-label="Media, Zen View and Guided Flight">
+  <div class="top-right-util-row">
+    <!-- Floating Top-Right Familiar Media Now-Playing Pill (shown when music/podcast/radio is active) -->
+    <div id="now-playing-pill" class="np-pill" aria-hidden="true" role="region" aria-label="Now playing">
+      <span class="np-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button id="np-open" class="np-meta" type="button" title="Open Media &amp; Podcasts deck">
+        <span id="np-title" class="np-title">Nothing playing</span>
+        <span id="np-sub" class="np-sub">Familiar Media</span>
+      </button>
+      <button id="np-toggle" class="np-btn" type="button" aria-label="Play or pause media" title="Play / Pause">▶</button>
+      <button id="np-next" class="np-btn" type="button" aria-label="Next track" title="Next">⏭</button>
+      <button id="np-stop" class="np-btn np-close" type="button" aria-label="Stop media" title="Stop">✕</button>
     </div>
-    <div class="df-pips-wrap">
-      <div id="df-pips" class="df-pips" role="tablist" aria-label="Documentary flight beats"></div>
-      <button id="df-close" class="ic df-close" type="button" aria-label="Exit Guided Flight">✕</button>
-    </div>
-  </div>
-  <div id="df-title" class="df-title">Charting the Milky Way Galaxy</div>
-  <p id="df-narration" class="df-narration"></p>
-  <div class="df-controls">
-    <div class="df-nav-grp">
-      <button id="df-prev" class="chip-btn df-btn" type="button" title="Previous documentary beat">◀ Prev</button>
-      <button id="df-play" class="chip-btn df-btn" type="button" title="Pause or resume auto-advance">⏸ Pause</button>
-      <button id="df-next" class="chip-btn df-btn" type="button" title="Next documentary beat">Next ▶</button>
-    </div>
-    <div class="df-act-grp">
-      <button id="df-enter" class="chip-btn df-btn df-enter-btn" type="button" style="display:none;" title="Warp directly into this star system">↗ Enter System</button>
-      <button id="df-voice" class="chip-btn df-btn" type="button" title="Hear this Domain Operator's voice">🔊 Voice</button>
-      <button id="df-ask" class="chip-btn df-btn" type="button" title="Ask this Domain Operator a question (5-Seal Transit)">◈ Ask</button>
-      <button id="df-log" class="chip-btn df-btn" type="button" title="Log this beat to your Familiar's Cosmic Field Journal">✎ Log</button>
+    <div id="top-util-bar" class="top-util-bar">
+      <button id="narrative-mode-btn" class="ic util-btn top-util-btn open" title="Narrative Text: Living Reveal (click text to rush · tap here for Instant Text)" aria-label="Toggle living narrative text reveal" aria-pressed="true">✎</button>
+      <button id="hide" class="ic util-btn top-util-btn" title="Pure Sky / Hide UI (H)" aria-label="Hide controls">◐</button>
+      <button id="helpbtn" class="ic util-btn top-util-btn" data-tab="about" title="Shortcuts &amp; Credits" aria-label="About">?</button>
     </div>
   </div>
-  <div class="df-progress-track" aria-hidden="true"><div id="df-progress-fill" class="df-progress-fill"></div></div>
-</aside>
 
-<!-- Floating Top-Right Familiar Media Now-Playing Pill (shown when music/podcast/radio is active; hidden in bare/traveler) -->
-<div id="now-playing-pill" class="np-pill" aria-hidden="true" role="region" aria-label="Now playing">
-  <span class="np-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-  <button id="np-open" class="np-meta" type="button" title="Open Media &amp; Podcasts deck">
-    <span id="np-title" class="np-title">Nothing playing</span>
-    <span id="np-sub" class="np-sub">Familiar Media</span>
-  </button>
-  <button id="np-toggle" class="np-btn" type="button" aria-label="Play or pause media" title="Play / Pause">▶</button>
-  <button id="np-next" class="np-btn" type="button" aria-label="Next track" title="Next">⏭</button>
-  <button id="np-stop" class="np-btn np-close" type="button" aria-label="Stop media" title="Stop">✕</button>
+  <!-- Live-Action Documentary Stage Card (stacks naturally below utility row — zero overlap!) -->
+  <aside id="docent-flight-card" class="docent-flight-card" aria-hidden="true" aria-label="Live-Action Docent Flight">
+    <div class="df-head">
+      <div class="df-kicker-wrap">
+        <span id="df-operator" class="df-operator">CAELUM · ROYAL BRONZE STAR HEART</span>
+        <span id="df-structure" class="df-structure">GALACTIC CORE · 26,670 LY</span>
+        <span id="df-cue-badge" class="df-cue-badge" style="display:none;">JWST IR</span>
+      </div>
+      <div class="df-pips-wrap">
+        <div id="df-pips" class="df-pips" role="tablist" aria-label="Documentary flight beats"></div>
+        <button id="df-close" class="ic df-close" type="button" aria-label="Exit Guided Flight">✕</button>
+      </div>
+    </div>
+    <div id="df-title" class="df-title">Charting the Milky Way Galaxy</div>
+    <p id="df-narration" class="df-narration"></p>
+    <div class="df-controls">
+      <div class="df-nav-grp">
+        <button id="df-prev" class="chip-btn df-btn" type="button" title="Previous documentary beat">◀ Prev</button>
+        <button id="df-play" class="chip-btn df-btn" type="button" title="Pause or resume auto-advance">⏸ Pause</button>
+        <button id="df-next" class="chip-btn df-btn" type="button" title="Next documentary beat">Next ▶</button>
+      </div>
+      <div class="df-act-grp">
+        <button id="df-enter" class="chip-btn df-btn df-enter-btn" type="button" style="display:none;" title="Warp directly into this star system">↗ Enter System</button>
+        <button id="df-voice" class="chip-btn df-btn" type="button" title="Hear this Domain Operator's voice">🔊 Voice</button>
+        <button id="df-ask" class="chip-btn df-btn" type="button" title="Ask this Domain Operator a question (5-Seal Transit)">◈ Ask</button>
+        <button id="df-log" class="chip-btn df-btn" type="button" title="Log this beat to your Familiar's Cosmic Field Journal">✎ Log</button>
+      </div>
+    </div>
+    <div class="df-progress-track" aria-hidden="true"><div id="df-progress-fill" class="df-progress-fill"></div></div>
+  </aside>
 </div>
 
 <!-- Illuminated Observatory Folio Plate (Sacred-Geometry Brass & Obsidian Narrative Card) -->
@@ -262,25 +281,27 @@
 <div id="atlas-modal" class="atlas-modal" aria-hidden="true" role="dialog" aria-label="Celestial Atlas">
   <div class="atlas-card">
     <div class="atlas-head">
-      <div class="atlas-title-wrap">
-        <span class="atlas-glyph">✦</span>
-        <div>
-          <div class="atlas-title">Celestial Atlas</div>
-          <div class="atlas-sub" id="atlas-subtitle">102 empirical worlds, galaxies &amp; labs + 17 Here There Be Stories (Theoretical, Lie Algebras &amp; Mythology)</div>
+      <div class="atlas-head-top">
+        <div class="atlas-title-wrap">
+          <span class="atlas-glyph">✦</span>
+          <div>
+            <div class="atlas-title">Celestial Atlas</div>
+            <div class="atlas-sub" id="atlas-subtitle">134 curated worlds, galaxies &amp; labs + 6,477 confirmed NASA exoplanets</div>
+          </div>
         </div>
+        <button id="atlas-close" class="ic" aria-label="Close Atlas">✕</button>
       </div>
       <div class="atlas-head-actions">
-        <button id="atlas-modal-cave" class="chip-btn" style="border-color:rgba(255,168,82,0.62);color:#ffd296;" title="Walk Out of the Cave — Forge Your Personal Lemniscate Operator Through 82 World Star Stories">🔥 Out of the Cave</button>
-        <button id="atlas-modal-sky" class="chip-btn" title="Open Night Sky From Anywhere on Earth (Backyard Horizon Planetarium)">✦ Night Sky</button>
-        <button id="atlas-modal-orbital" class="chip-btn" title="Open Planetary & Satellite Orbital Theater (Earth Moon's-Eye + 7 Planets)">◎ Orbital Map</button>
-        <button id="atlas-modal-mw" class="chip-btn" title="Open Interactive 3D Milky Way Galactic Atlas">✦ 3D Milky Way</button>
-        <button id="atlas-modal-cosmos" class="chip-btn" title="Open Interactive 3D Extragalactic Cosmic Atlas">✦ 3D Cosmos</button>
-        <button id="atlas-modal-home" class="chip-btn" title="Jump to The Solar System">⌂ Solar System</button>
-        <button id="atlas-close" class="ic" aria-label="Close Atlas">✕</button>
+        <button id="atlas-modal-cave" class="chip-btn" style="border-color:rgba(255,168,82,0.62);color:#ffd296;" title="Walk Out of the Cave — Forge Your Personal Lemniscate Operator Through 82 World Star Stories">🔥 Cave</button>
+        <button id="atlas-modal-sky" class="chip-btn" title="Open Night Sky From Anywhere on Earth (Backyard Horizon Planetarium)">✦ Sky</button>
+        <button id="atlas-modal-orbital" class="chip-btn" title="Open Planetary &amp; Satellite Orbital Theater (Earth Moon's-Eye + 7 Planets)">◎ Orbital</button>
+        <button id="atlas-modal-mw" class="chip-btn" title="Open Interactive 3D Milky Way Galactic Atlas">✦ Milky Way</button>
+        <button id="atlas-modal-cosmos" class="chip-btn" title="Open Interactive 3D Extragalactic Cosmic Atlas">✦ Cosmos</button>
+        <button id="atlas-modal-home" class="chip-btn" title="Jump to The Solar System">⌂ Solar</button>
       </div>
     </div>
     <div class="atlas-search-row">
-      <input type="search" id="atlas-search" placeholder="Search 126 curated worlds + 6,477 NASA exoplanets (e.g. Kepler-22, TOI-700, Orion, M87)…" autocomplete="off" aria-label="Search destinations">
+      <input type="search" id="atlas-search" placeholder="Search curated worlds + 6,477 NASA exoplanets (e.g. Kepler-22, TOI-700, Orion, M87)…" autocomplete="off" aria-label="Search destinations">
     </div>
     <div class="atlas-cats" id="atlas-cats" role="tablist" aria-label="Filter destinations by category"></div>
     <div class="atlas-grid" id="atlas-grid"></div>
@@ -294,7 +315,7 @@
 <style>
   body.bare #mw-filter-bar, body.bare #orbital-theater-bar, body.bare #night-sky-bar, body.bare #sky-layers-pop, body.bare #m2-suite-drawer, body.bare #familiar-show-card, body.bare #atlas-node-card, body.bare #star-stories-drawer, body.bare #star-story-caption, body.bare #cave-dock, body.bare #cave-menu-wrap, body.bare #companion-journal-drawer { display: none !important; }
   body.cave-mode #ticker, body.cave-mode #top, body.cave-mode #form, body.cave-mode #date, body.cave-mode #drive, body.cave-mode #bar, body.cave-mode #hud, body.cave-mode #bottom-bar { display: none !important; opacity: 0 !important; }
-  /* Clean Observatory Brand Layout in Backyard Night Sky (?system=sky): zero header/bar collisions! */
+  /* Clean Observatory Brand Layout in Backyard Night Sky (?system=sky): centered Zone 2 header + zero collisions! */
   body.sky-mode #form, body.sky-mode #drive { display: none !important; }
   body.sky-mode #bar { display: none !important; }
   body.sky-mode #panel {
@@ -304,35 +325,20 @@
   body.sky-mode #panel:not(.has-open-sheet) { display: none !important; }
   body.sky-mode #panel .sheet { border-bottom: 0; }
   body.sky-mode #date {
-    position: fixed !important; left: auto !important; right: 16px !important; top: 14px !important;
-    transform: none !important; margin: 0 !important; z-index: 25;
+    display: inline-block;
     white-space: nowrap;
-    font: 500 11.5px/1.2 ui-monospace, Consolas, monospace !important; letter-spacing: 0.05em !important;
-    color: rgba(242, 230, 198, 0.92) !important; background: rgba(7, 10, 20, 0.84);
-    border: 1px solid rgba(var(--brass-rgb), 0.38); padding: 7px 12px; border-radius: 999px;
-    backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
-  }
-  body.sky-mode #now-playing-pill {
-    top: 50px !important;
-    right: 16px !important;
-    max-width: min(300px, calc(100vw - 32px)) !important;
-    padding: 4px 8px 4px 10px !important;
-  }
-  body.sky-mode #m2-suite-drawer {
-    top: 52px !important;
-    transition: top 0.22s ease;
-  }
-  body.sky-mode:has(#now-playing-pill.show) #m2-suite-drawer {
-    top: 92px !important;
-    max-height: calc(100vh - 166px) !important;
+    font: 500 12px/1.25 ui-monospace, Consolas, monospace !important; letter-spacing: 0.05em !important;
+    color: rgba(242, 230, 198, 0.94) !important; background: rgba(7, 10, 20, 0.80);
+    border: 1px solid rgba(var(--brass-rgb), 0.34); padding: 6px 14px; border-radius: 999px;
+    backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.44);
   }
   body.sky-mode #atlas-bar { gap: 6px; }
   body.sky-mode .atlas-pill { padding: 6px 11px; font-size: 12px; }
   @media (max-width: 1160px) {
     body.sky-mode .atlas-kbd { display: none; }
   }
-  body.sky-mode #top { top: 56px !important; }
-  body.sky-mode #ticker { top: 82px !important; transition: opacity 0.45s ease; }
+  body.sky-mode #top { top: 14px !important; }
+  body.sky-mode #ticker { margin-top: 6px !important; transition: opacity 0.45s ease; }
   body.sky-mode.ipt-show-live #ticker { opacity: 0 !important; pointer-events: none !important; }
   .sheet-close-btn {
     margin-left: auto;
@@ -717,26 +723,37 @@
   </div>
 </div>
 
-<!-- Personal Lemniscate Operator Companion & Cosmic Field Journal Drawer (Available Everywhere!) -->
-<aside id="companion-journal-drawer" style="display:none;position:fixed;top:92px;left:14px;z-index:29;width:386px;max-width:calc(100vw - 28px);max-height:calc(100vh - 118px);overflow-y:auto;flex-direction:column;gap:10px;padding:15px 16px;border-radius:14px;background:rgba(7,10,20,0.96);border:1px solid rgba(var(--brass-rgb),0.52);box-shadow:0 18px 48px rgba(0,0,0,0.82);backdrop-filter:blur(14px);color:#f5eedc;font-family:Georgia,serif;" aria-label="Personal Companion Field Journal">
+<!-- Unified Personal Familiar Drawer (Speak/Ollama + Cosmic Field Journal + 3D Forge + Identity/Passport) -->
+<aside id="companion-journal-drawer" class="cj-drawer" style="display:none;position:fixed;top:86px;left:14px;z-index:29;width:356px;max-width:calc(100vw - 28px);max-height:calc(100vh - 180px);overflow-y:auto;flex-direction:column;gap:9px;padding:13px 14px;border-radius:14px;background:rgba(7,10,20,0.96);border:1px solid rgba(var(--brass-rgb),0.52);box-shadow:0 18px 48px rgba(0,0,0,0.82);backdrop-filter:blur(14px);color:#f5eedc;font-family:Georgia,serif;" aria-label="Personal Familiar Companion">
   <div style="flex-shrink:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
     <div style="min-width:0;flex:1;">
       <div style="font:600 9.5px system-ui,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#ffd27a;">Minted Personal Familiar · Forging Locked</div>
       <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
-        <div id="cj-name" style="font:600 19px Georgia,serif;color:#fff8e8;">Companion</div>
-        <button id="cj-rename-toggle" type="button" title="Rename Familiar (your immutable mint forging & TISM DID never change)" style="background:rgba(255,216,142,0.10);border:1px solid rgba(255,216,142,0.28);border-radius:6px;color:#ffd896;cursor:pointer;font-size:10.5px;padding:2px 6px;">✎ Rename</button>
+        <div id="cj-name" style="font:600 18px Georgia,serif;color:#fff8e8;">Companion</div>
+        <button id="cj-rename-toggle" type="button" title="Rename Familiar (your immutable mint forging & TISM DID never change)" style="background:rgba(255,216,142,0.10);border:1px solid rgba(255,216,142,0.28);border-radius:6px;color:#ffd896;cursor:pointer;font-size:10px;padding:2px 6px;">✎ Rename</button>
       </div>
       <div id="cj-rename-row" style="display:none;margin-top:6px;gap:5px;align-items:center;">
         <input id="cj-rename-input" type="text" maxlength="32" placeholder="New name…" style="flex:1;min-width:0;padding:4px 8px;border-radius:6px;background:rgba(16,22,36,0.96);color:#fff8e8;border:1px solid rgba(255,214,136,0.44);font:italic 13px Georgia,serif;">
         <button id="cj-rename-save" type="button" class="chip-btn on" style="padding:4px 9px;font-size:10.5px;color:#ffe6a8;">Save</button>
       </div>
-      <div id="cj-sky-meta" style="font:italic 11.5px Georgia,serif;color:#ffd996;margin-top:2px;"></div>
+      <div id="cj-sky-meta" style="font:italic 11px Georgia,serif;color:#ffd996;margin-top:2px;"></div>
     </div>
     <button id="cj-close" type="button" style="background:none;border:none;color:#a8b0c4;cursor:pointer;font-size:15px;">✕</button>
   </div>
+  <!-- Unified 4-Tab Personal Familiar Bar (Speak tab appears live when Ollama / FamiliarSpark is running!) -->
+  <div id="cj-tabs" class="cj-tabs" role="tablist" aria-label="Personal Familiar sections">
+    <button type="button" class="cj-tab" data-cjtab="speak" id="cj-tab-speak" style="display:none;" title="Speak directly with your Familiar via local Ollama / FamiliarSpark">✦ Speak</button>
+    <button type="button" class="cj-tab open" data-cjtab="forge" id="cj-tab-forge">✦ Forge</button>
+    <button type="button" class="cj-tab" data-cjtab="journal" id="cj-tab-journal">✎ Journal</button>
+    <button type="button" class="cj-tab" data-cjtab="identity" id="cj-tab-identity">◈ Identity</button>
+  </div>
+  <!-- TAB 1: SPEAK (Live Local Ollama / FamiliarSpark Companion Mind — mounted by familiarTravelDock.js) -->
+  <div id="cj-pane-speak" class="cj-pane" data-cjpane="speak"></div>
+  <!-- TAB 2: FORGE (Living 3D Familiar Stage + 5 Savable Look Slots + Forge Studio) -->
+  <div id="cj-pane-forge" class="cj-pane open" data-cjpane="forge">
   <!-- Living 3D Minted Familiar Natural-Motion Stage -->
   <div style="flex-shrink:0;position:relative;border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at center, rgba(16,24,44,0.92) 0%, rgba(5,8,16,0.98) 100%);border:1px solid rgba(var(--brass-rgb),0.32);">
-    <canvas id="cj-portrait-canvas" width="680" height="340" style="width:100%;height:172px;display:block;"></canvas>
+    <canvas id="cj-portrait-canvas" width="680" height="340" style="width:100%;height:158px;display:block;"></canvas>
     <div id="cj-mint-badge" style="position:absolute;left:8px;top:7px;font:600 9.5px ui-monospace,Consolas,monospace;letter-spacing:0.05em;color:rgba(255,226,158,0.94);background:rgba(4,7,14,0.78);padding:2px 7px;border-radius:5px;border:1px solid rgba(255,214,132,0.32);">STL-MINT</div>
     <div id="cj-sub" style="position:absolute;left:8px;bottom:7px;font:500 9.5px system-ui,sans-serif;color:#a6bce0;background:rgba(4,7,14,0.76);padding:2px 7px;border-radius:5px;"></div>
   </div>
@@ -776,7 +793,9 @@
       </div>
     </div>
   </div>
-  <!-- Quiet Minimized Accordions: Voice/Tier, Familiar Passport & TISM Federated Identity (zero clutter until opened!) -->
+  </div><!-- /cj-pane-forge -->
+  <!-- TAB 4: IDENTITY (Familiar Passport, Voice/Tier & TISM Federated Identity) -->
+  <div id="cj-pane-identity" class="cj-pane" data-cjpane="identity">
   <div style="flex-shrink:0;display:flex;flex-direction:column;gap:5px;">
     <!-- Collapsible Familiar Passport (Cross-Device & Browser-Safe Backup/Restore) -->
     <div style="padding:6px 9px;border-radius:8px;background:rgba(13,18,30,0.78);border:1px solid rgba(255,216,142,0.18);">
@@ -799,8 +818,8 @@
         <div id="cj-passport-msg" style="font:500 10px system-ui,sans-serif;color:#7cf8df;"></div>
       </div>
     </div>
-    <!-- Collapsible Companion Tier & Voice Strip -->
-    <div style="padding:6px 9px;border-radius:8px;background:rgba(13,18,30,0.78);border:1px solid rgba(255,216,142,0.16);">
+    <!-- Collapsible Companion Tier & Voice Strip (Studio-only until real sign-in/billing exists) -->
+    <div id="cj-tier-section" class="studio-only" style="padding:6px 9px;border-radius:8px;background:rgba(13,18,30,0.78);border:1px solid rgba(255,216,142,0.16);">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <span style="font:500 10px system-ui,sans-serif;color:#9eb6de;">Voice &amp; Plan: <strong id="cj-tier-pill" style="color:#7cf8df;">Free · Pre-baked</strong></span>
         <button id="cj-tier-toggle" type="button" class="chip-btn" style="padding:1px 7px;font-size:9.5px;color:#b8c8e4;">Plan ▾</button>
@@ -817,8 +836,8 @@
         </div>
       </div>
     </div>
-    <!-- Collapsible TISM Federated Identity & Authority Badges -->
-    <div style="padding:6px 9px;border-radius:8px;background:rgba(12,18,32,0.78);border:1px solid rgba(134,210,255,0.18);">
+    <!-- Collapsible TISM Federated Identity & Authority Badges (Studio-only until real sign-in & TISM relay launch) -->
+    <div id="cj-tism-section" class="studio-only" style="padding:6px 9px;border-radius:8px;background:rgba(12,18,32,0.78);border:1px solid rgba(134,210,255,0.18);">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <div style="min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;">
           <span style="font:600 9.5px system-ui,sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#8ceeff;flex-shrink:0;">TISM</span>
@@ -866,7 +885,9 @@
       </div>
     </div>
   </div>
-  <!-- Full Cosmic Field Journal (Structured Notes, Categories, #Tags, Search, Sort, Pin, Edit & Jump!) -->
+  </div><!-- /cj-pane-identity -->
+  <!-- TAB 3: COSMIC FIELD JOURNAL (Structured Notes, Categories, #Tags, Search, Sort, Pin, Edit & Jump!) -->
+  <div id="cj-pane-journal" class="cj-pane" data-cjpane="journal">
   <div style="flex-shrink:0;display:flex;flex-direction:column;gap:6px;padding-top:2px;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
       <span style="font:600 9.5px system-ui,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#ffd27a;">Cosmic Field Journal</span>
@@ -902,6 +923,7 @@
     </div>
   </div>
   <div id="cj-note-list" style="flex-shrink:0;display:flex;flex-direction:column;gap:7px;"></div>
+  </div><!-- /cj-pane-journal -->
 </aside>
 <!-- Illuminated Live Star Story Caption & Beat Scrubber Bar -->
 <div id="star-story-caption" style="display:none;position:fixed;left:50%;bottom:66px;transform:translateX(-50%);z-index:24;width:680px;max-width:calc(100vw - 32px);padding:13px 16px;border-radius:13px;background:rgba(8,12,22,0.92);border:1px solid rgba(255,210,122,0.52);box-shadow:0 14px 40px rgba(0,0,0,0.72);backdrop-filter:blur(12px);color:#f5eedc;font-family:Georgia,serif;">
@@ -928,56 +950,8 @@
     <button id="ss-fly-dest" class="chip-btn" style="padding:4px 11px;font-size:11.5px;border-color:rgba(124,248,223,0.62);color:#7cf8df;">Fly to Orion Nebula (M42) →</button>
   </div>
 </div>
-<div id="orbital-theater-bar" style="display:none;position:fixed;bottom:92px;left:16px;z-index:20;gap:5px;padding:6px 8px;border-radius:10px;background:rgba(10,14,24,0.88);border:1px solid rgba(var(--brass-rgb),0.40);backdrop-filter:blur(10px);align-items:center;flex-wrap:wrap;max-width:calc(100vw - 32px);">
-  <span id="ot-planets" style="display:flex;gap:4px;align-items:center;">
-    <button data-otp="earth" class="chip-btn on" style="padding:4px 9px;font-size:11.5px;">Earth</button>
-    <button data-otp="mars" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Mars</button>
-    <button data-otp="jupiter" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Jupiter</button>
-    <button data-otp="saturn" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Saturn</button>
-    <button data-otp="uranus" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Uranus</button>
-    <button data-otp="neptune" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Neptune</button>
-    <button data-otp="pluto" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Pluto</button>
-  </span>
-  <span id="ot-earth-layers" style="display:flex;gap:4px;margin-left:4px;padding-left:7px;border-left:1px solid rgba(255,255,255,0.16);align-items:center;flex-wrap:wrap;">
-    <button data-otl="leo" class="chip-btn on" style="padding:4px 8px;font-size:11px;color:#9cf8ff;">ISS/LEO (SGP4)</button>
-    <button data-otl="mega" class="chip-btn on" style="padding:4px 8px;font-size:11px;color:#7ef2ff;">Constellation (360)</button>
-    <button data-otl="gps" class="chip-btn on" style="padding:4px 8px;font-size:11px;color:#ffd66b;">GPS MEO</button>
-    <button data-otl="geo" class="chip-btn on" style="padding:4px 8px;font-size:11px;color:#ff9e62;">GEO Belt</button>
-    <button data-otl="deep" class="chip-btn on" style="padding:4px 8px;font-size:11px;color:#dce4f2;">Moon &amp; L2</button>
-    <button data-otl="vanallen" class="chip-btn" style="padding:4px 8px;font-size:11px;color:#cca0ff;">Van Allen</button>
-  </span>
-  <span id="ot-views" style="display:flex;gap:4px;margin-left:4px;padding-left:7px;border-left:1px solid rgba(255,255,255,0.16);align-items:center;">
-    <button data-otv="moonseye" class="chip-btn" style="padding:4px 8px;font-size:11px;">Moon's-Eye</button>
-    <button data-otv="geo" class="chip-btn" style="padding:4px 8px;font-size:11px;">GEO Belt</button>
-    <button data-otv="leo" class="chip-btn" style="padding:4px 8px;font-size:11px;">ISS / LEO</button>
-    <button data-otv="polar" class="chip-btn" style="padding:4px 8px;font-size:11px;">Polar</button>
-    <button id="ot-true-scale" class="chip-btn" style="padding:4px 8px;font-size:11px;color:#ffd082;" title="Switch between readable logarithmic altitude compression and true 1:1 physical distance ratios">Scale: Log</button>
-  </span>
-</div>
-<div id="mw-filter-bar" style="display:none;position:fixed;bottom:84px;left:16px;z-index:20;gap:5px;padding:5px;border-radius:10px;background:rgba(10,14,24,0.84);border:1px solid rgba(var(--brass-rgb),0.36);backdrop-filter:blur(10px);align-items:center;flex-wrap:wrap;max-width:calc(100vw - 32px);">
-  <button id="atlas-astro-btn" class="chip-btn" style="padding:4px 10px;font-size:11.5px;border-color:rgba(92,222,255,0.45);color:#8ceeff;" title="Toggle 3D Astrometrics Sector Grid (IAU Galactic Quadrants / Supergalactic Redshift Sphere)">✦ Astrometrics</button>
-  <button id="atlas-nasa-btn" class="chip-btn" style="display:none;padding:4px 10px;font-size:11.5px;border-color:rgba(106,240,210,0.52);color:#7cf8df;" title="Toggle all 4,868 confirmed NASA Exoplanet Archive host stars in true 3D Galactic space (reveals the Kepler Cygnus cone!)">✦ NASA Archive (4,868)</button>
-  <button id="atlas-cmb-btn" class="chip-btn" style="display:none;padding:4px 10px;font-size:11.5px;border-color:rgba(255,176,92,0.52);color:#ffc880;" title="Toggle Cosmic Microwave Background Horizon Shell (z = 1,100 · 380,000 yr · 46.5 Gly)">◎ CMB Horizon</button>
-  <span id="mw-filter-group" style="display:flex;gap:5px;margin-left:3px;padding-left:6px;border-left:1px solid rgba(255,255,255,0.16);flex-wrap:wrap;">
-    <button data-mwf="all" class="chip-btn on" style="padding:4px 9px;font-size:11.5px;">All (96)</button>
-    <button data-mwf="empirical" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Empirical (80)</button>
-    <button data-mwf="systems" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Solar &amp; Exoplanets</button>
-    <button data-mwf="nebulae" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Nebulae</button>
-    <button data-mwf="blackholes" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Black Holes &amp; Pulsars</button>
-    <button data-mwf="frontier" class="chip-btn" style="padding:4px 9px;font-size:11.5px;border-color:rgba(255,196,102,0.52);color:#ffdc96;">Far-Side Frontier (15)</button>
-    <button data-mwf="stories" class="chip-btn" style="padding:4px 9px;font-size:11.5px;border-color:rgba(168,128,255,0.62);color:#d8c2ff;">✦ Here There Be Stories (16)</button>
-  </span>
-  <span id="cosmos-filter-group" style="display:none;gap:5px;margin-left:3px;padding-left:6px;border-left:1px solid rgba(255,255,255,0.16);">
-    <button data-mwf="all" class="chip-btn on" style="padding:4px 9px;font-size:11.5px;">All (24)</button>
-    <button data-mwf="localgroup" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Local Group</button>
-    <button data-mwf="galaxies" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Galaxies</button>
-    <button data-mwf="quasars" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Black Holes &amp; Quasars</button>
-    <button data-mwf="cosmology" class="chip-btn" style="padding:4px 9px;font-size:11.5px;">Cosmology &amp; Mergers</button>
-  </span>
-</div>
-
 <!-- Floating Interactive Spatial Atlas Dive Card (Milky Way & Cosmic Atlas click-to-enter) -->
-<div id="atlas-node-card" style="display:none;position:fixed;left:50%;bottom:146px;transform:translateX(-50%);z-index:22;min-width:320px;max-width:480px;padding:13px 16px;border-radius:12px;background:rgba(10,14,24,0.92);border:1px solid rgba(var(--brass-rgb),0.48);box-shadow:0 12px 36px rgba(0,0,0,0.65);backdrop-filter:blur(12px);color:#f3ebd6;font-family:Georgia,serif;">
+<div id="atlas-node-card" style="display:none;position:fixed;left:50%;bottom:124px;transform:translateX(-50%);z-index:22;min-width:320px;max-width:480px;padding:13px 16px;border-radius:12px;background:rgba(10,14,24,0.92);border:1px solid rgba(var(--brass-rgb),0.48);box-shadow:0 12px 36px rgba(0,0,0,0.65);backdrop-filter:blur(12px);color:#f3ebd6;font-family:Georgia,serif;">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;">
     <span id="anc-badge" style="font:600 10px/1.2 system-ui,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#ffd27a;">ORION–CYGNUS SPUR</span>
     <button id="anc-close" style="background:none;border:none;color:#b8b2a2;cursor:pointer;font-size:14px;padding:0 2px;" aria-label="Close node card">✕</button>
@@ -1131,6 +1105,7 @@
     <option value="cosmos">Extragalactic Cosmic Atlas, Local Group to JADES-GS-z14-0 (Cosmic Dawn)</option>
     <option value="orbital">Orbital Theater, Earth Moon’s-Eye Satellite Map &amp; Solar Planets</option>
     <option value="sky">Backyard Night Sky, From Anywhere on Earth — Live Horizon Planetarium</option>
+    <option value="sanctum">The Sanctum, Private Encrypted Bedroom — Turtle Island &amp; Sculptable Cosmos</option>
     <option value="cave">Out of the Cave, Forge Your Personal Lemniscate Operator Through 82 World Star Stories</option>
     <optgroup label="✦ Here There Be Stories (Theoretical Physics)">
       <option value="dysonsphere">Dyson Sphere (Kardashev Type II), geodesic shell &amp; 300 K JWST IR</option>
@@ -1153,17 +1128,42 @@
     <option value="sandbox">Celestial sandbox</option>
   </select>
 
-  <!-- SHEET 1: SCENE (Unified 3-subtab Observatory layout — zero crowding or scrolling) -->
+  <!-- SHEET 1: SCENE (Unified 3-subtab Observatory layout — capability-gated per realm!) -->
   <div class="sheet" data-sheet="show">
     <div class="subtabs" role="tablist" aria-label="Scene sections">
       <button class="subtab open" data-subtab="presets">Presets &amp; Sky</button>
-      <button class="subtab" data-subtab="spectrum">Spectrum (EM)</button>
-      <button class="subtab" data-subtab="bodies">Bodies &amp; Orbits</button>
-      <button id="scene-atlas-btn" class="chip-btn" style="margin-left:auto" title="Browse all 119 destinations">✦ Atlas&hellip;</button>
+      <button class="subtab" data-subtab="spectrum" data-cap="spectrum">Spectrum (EM)</button>
+      <button class="subtab" data-subtab="bodies" data-cap="bodies">Bodies &amp; Orbits</button>
+      <button id="scene-atlas-btn" class="chip-btn" style="margin-left:auto" title="Browse all 133+ destinations">✦ Atlas&hellip;</button>
+      <button type="button" class="sheet-close-btn" data-close-sheet title="Close" aria-label="Close">✕</button>
     </div>
 
     <div class="subpane open" data-subpane="presets">
-      <div class="preset-bar">
+      <!-- Orbital Theater Planet Layers & Quick Views (ONLY visible in Orbital Theater!) -->
+      <div id="orbital-layers-card" class="subcard orbital-only-card">
+        <div id="ot-earth-layers-wrap">
+          <div class="gt">Earth Satellite &amp; Magnetosphere Layers</div>
+          <div id="ot-earth-layers" class="row">
+            <button data-otl="leo" class="chip-btn on" style="color:#9cf8ff;">ISS/LEO (SGP4)</button>
+            <button data-otl="mega" class="chip-btn on" style="color:#7ef2ff;">Constellation (360)</button>
+            <button data-otl="gps" class="chip-btn on" style="color:#ffd66b;">GPS MEO</button>
+            <button data-otl="geo" class="chip-btn on" style="color:#ff9e62;">GEO Belt</button>
+            <button data-otl="deep" class="chip-btn on" style="color:#dce4f2;">Moon &amp; L2</button>
+            <button data-otl="vanallen" class="chip-btn" style="color:#cca0ff;">Van Allen</button>
+          </div>
+        </div>
+        <div class="gt">Planetary Vantage Points &amp; Overlays</div>
+        <div id="ot-views" class="row">
+          <button data-otv="moonseye" class="chip-btn">Moon's-Eye</button>
+          <button data-otv="geo" class="chip-btn">GEO Belt</button>
+          <button data-otv="leo" class="chip-btn">ISS / LEO</button>
+          <button data-otv="polar" class="chip-btn">Polar</button>
+          <button id="ot-orbits-mirror" class="chip-btn">Orbits</button>
+          <button id="ot-labels-mirror" class="chip-btn">Labels</button>
+        </div>
+      </div>
+
+      <div class="preset-bar" data-cap="bodies">
         <span class="lab preset-lab">View preset</span>
         <div class="seg" role="group" aria-label="Visual presets">
           <button id="preset-photo" class="on" title="Clean photorealistic cinema view">Photorealistic</button>
@@ -1317,13 +1317,13 @@
       <div class="row">
         <button id="milky" class="on">Milky Way</button>
         <button id="starwrap" class="on">3D Starfield</button>
-        <button id="nebulab" class="on">Nebulae</button>
+        <button id="nebulab" class="on" data-cap="nebulaLens">Nebulae</button>
         <button id="labels">Names</button>
-        <button id="tickerbtn" class="on">Folio beats</button>
-        <button id="constl">Constellations</button>
-        <button id="constn">Const. names</button>
-        <button id="zodiac">Zodiac</button>
-        <button id="variables">Pulsars &amp; variables</button>
+        <button id="tickerbtn" class="on" data-cap="docent">Folio beats</button>
+        <button id="constl" data-cap="solarOnly">Constellations</button>
+        <button id="constn" data-cap="solarOnly">Const. names</button>
+        <button id="zodiac" data-cap="solarOnly">Zodiac</button>
+        <button id="variables" data-cap="solarOnly">Pulsars &amp; variables</button>
       </div>
     </div>
 
@@ -1364,7 +1364,8 @@
       <div class="row solar-only-group" id="solar-only-row">
         <button id="moons" class="on">Moons</button>
         <button id="truemoons">True moon speed</button>
-        <button id="more">More bodies</button>
+        <button id="more" title="Show confirmed empirical dwarf planets, TNOs &amp; asteroids">More bodies</button>
+        <button id="dualrealms-outer" title="Toggle Dual Realms / IPT hypothetical outer worlds: Dionysus (Planet Nine candidate), Yama (Planet Y candidate), Khnum &amp; Kukulkan">✦ Dual Realms / P9 &amp; PY</button>
         <button id="truescale">True scale</button>
         <button id="belts">Belts</button>
         <button id="oort">Oort cloud</button>
@@ -1380,50 +1381,58 @@
     </div>
   </div>
 
-  <!-- SHEET 2: CAMERA -->
+  <!-- SHEET 2: CAMERA (Capability-gated per realm — zero dummy targets or disabled drift toggles!) -->
   <div class="sheet" data-sheet="view">
-    <div class="gt">Target &amp; Framing</div>
-    <div class="row">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div class="gt" style="margin:0;">Target &amp; Framing</div>
+      <button type="button" class="sheet-close-btn" data-close-sheet title="Close" aria-label="Close">✕</button>
+    </div>
+    <div class="row" data-cap="targetSelect">
       <button id="cprev" class="ic" aria-label="Previous body">&#9664;</button>
       <select id="ctarget" aria-label="Camera target"></select>
       <button id="cnext" class="ic" aria-label="Next body">&#9654;</button>
-      <select id="cmode" aria-label="Camera mode">
+      <select id="cmode" aria-label="Camera mode" data-cap="rideStand">
         <option value="orbit">Orbit it</option>
         <option value="ride">Ride along</option>
         <option value="observer">Stand on it</option>
       </select>
-      <select id="clook" aria-label="Look toward"></select>
+      <select id="clook" aria-label="Look toward" data-cap="rideStand"></select>
     </div>
-    <div class="gt">Angles &amp; Deep-Sky Focus</div>
+    <div class="gt">Angles &amp; Motion</div>
     <div class="row">
       <button id="ctop">Top view</button>
       <button id="cedge">Edge view</button>
-      <button id="drift" class="on">Camera drift</button>
-      <select id="skyvisit" aria-label="Look closer at the deep sky"><option value="">Sky object close-up&hellip;</option></select>
+      <button id="drift" class="on" data-cap="drift">Camera drift</button>
+      <select id="skyvisit" aria-label="Look closer at the deep sky" data-cap="solarOnly"><option value="">Sky object close-up&hellip;</option></select>
     </div>
   </div>
 
-  <!-- SHEET 3: TIME & TOUR (Unified motion controls) -->
+  <!-- SHEET 3: TIME & TOUR (Unified motion controls — strictly clock-capable realms) -->
   <div class="sheet" data-sheet="time">
-    <div class="gt">Epoch &amp; Clock</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div class="gt" style="margin:0;">Epoch &amp; Clock</div>
+      <button type="button" class="sheet-close-btn" data-close-sheet title="Close" aria-label="Close">✕</button>
+    </div>
     <div class="row">
       <button id="rev">Reverse</button>
       <button id="now">Now</button>
       <label class="field">Jump to <input type="datetime-local" id="when" aria-label="Jump to date and time"></label>
     </div>
-    <div class="gt">Guided Journey</div>
-    <div class="row">
-      <button id="tour">Play journey</button>
-      <select id="tourpick" aria-label="Journey"></select>
-      <label class="field">in <input type="number" id="tourmin" min="0.2" max="240" step="0.5" value="4" aria-label="Minutes for the whole journey"> min</label>
-      <button id="traveler">Invisible traveler</button>
-    </div>
-    <div class="gt">Custom Waypoints</div>
-    <div class="row">
-      <button id="jadd">Add this view</button>
-      <button id="jundo">Undo</button>
-      <button id="jclear">Clear</button>
-      <span id="jcount" class="lab"></span>
+    <div data-cap="tours">
+      <div class="gt">Guided Journey</div>
+      <div class="row">
+        <button id="tour">Play journey</button>
+        <select id="tourpick" aria-label="Journey"></select>
+        <label class="field">in <input type="number" id="tourmin" min="0.2" max="240" step="0.5" value="4" aria-label="Minutes for the whole journey"> min</label>
+        <button id="traveler">Invisible traveler</button>
+      </div>
+      <div class="gt">Custom Waypoints</div>
+      <div class="row">
+        <button id="jadd">Add this view</button>
+        <button id="jundo">Undo</button>
+        <button id="jclear">Clear</button>
+        <span id="jcount" class="lab"></span>
+      </div>
     </div>
   </div>
 
@@ -1431,8 +1440,8 @@
   <div class="sheet" data-sheet="sound">
     <div id="soundbox">
       <div class="subtabs" role="tablist" aria-label="Sound sections">
-        <button class="subtab open" data-soundtab="chord">Sky Chord</button>
-        <button class="subtab" data-soundtab="voices">Voices</button>
+        <button class="subtab open" data-soundtab="chord" data-cap="solarVoices">Sky Chord</button>
+        <button class="subtab" data-soundtab="voices" data-cap="solarVoices">Voices</button>
         <button class="subtab" data-soundtab="cymatic">Cymatic &amp; Natal</button>
         <button class="subtab" data-soundtab="media">Media &amp; Podcasts</button>
         <button type="button" class="sheet-close-btn" data-close-sheet title="Close Sound Deck" aria-label="Close Sound Deck">✕</button>
@@ -1525,31 +1534,34 @@
     </div>
   </div>
 
-  <!-- SHEET 5: IPT & M² WORKBENCH (Unified 3-subtab geometry, manifold & tiling workbench) -->
+  <!-- SHEET 5: IPT & M² WORKBENCH (Unified 3-subtab geometry, manifold & tiling workbench — capability-gated!) -->
   <div class="sheet" data-sheet="m2">
     <div class="subtabs" role="tablist" aria-label="IPT &amp; M² sections">
       <button class="subtab open" data-subtab="solids">Solids &amp; Lens</button>
       <button class="subtab" data-subtab="manifold">M² Manifold</button>
       <button class="subtab" data-subtab="tilings">Layers &amp; Tilings</button>
+      <button type="button" class="sheet-close-btn" data-close-sheet title="Close" aria-label="Close">✕</button>
     </div>
 
     <div class="subpane open" data-subpane="solids">
-      <div class="gt">Nested Solids &amp; IPT Field Lens</div>
-      <div class="row">
-        <button id="nested">Nested solids</button>
-        <select id="wirecol" aria-label="Colour of the nested solids">
-          <option value="function">Solids: by function</option>
-          <option value="element">Solids: by element</option>
-          <option value="heat">Solids: by heat map</option>
-        </select>
-        <select id="driver" aria-label="What drives the Sun">
-          <option value="tide">Driver: Λ̂ tides</option>
-          <option value="lemniscate">Driver: Λ̂ aspects</option>
-          <option value="coherence">Driver: coherence</option>
-          <option value="music">Driver: ♫ Music Visualizer</option>
-        </select>
+      <div data-cap="m2Orbits">
+        <div class="gt">Nested Solids &amp; Solar Driver</div>
+        <div class="row">
+          <button id="nested">Nested solids</button>
+          <select id="wirecol" aria-label="Colour of the nested solids">
+            <option value="function">Solids: by function</option>
+            <option value="element">Solids: by element</option>
+            <option value="heat">Solids: by heat map</option>
+          </select>
+          <select id="driver" aria-label="What drives the Sun">
+            <option value="tide">Driver: Λ̂ tides</option>
+            <option value="lemniscate">Driver: Λ̂ aspects</option>
+            <option value="coherence">Driver: coherence</option>
+            <option value="music">Driver: ♫ Music Visualizer</option>
+          </select>
+        </div>
       </div>
-      <div class="row">
+      <div class="row" data-cap="nebulaLens">
         <button id="nebudiff" class="on">Nebula field</button>
         <span class="lab">Empirical</span>
         <input type="range" id="nebulens" min="0" max="1" step="0.01" value="0" aria-label="Nebula lens: Empirical to IPT algebraic field">
@@ -1571,14 +1583,14 @@
       <div class="gt">M² Manifold Shape</div>
       <div class="row">
         <button id="m2">System M²</button>
-        <button id="m2obs">Observed world</button>
-        <button id="m2all">Every world</button>
-        <button id="m2follow">Follow target</button>
+        <button id="m2obs" data-cap="m2Orbits">Observed world</button>
+        <button id="m2all" data-cap="m2Orbits">Every world</button>
+        <button id="m2follow" data-cap="m2Orbits">Follow target</button>
         <span class="seg"><button id="m2sphere">Sphere</button><button id="m2torus">Torus</button><button id="m2plate" class="on">Plate</button></span>
       </div>
       <div class="row">
-        <span class="lab">Each world</span>
-        <span class="seg"><button id="mwsphere" class="on">Sphere</button><button id="mwtorus">Torus</button><button id="mwplate">Plate</button></span>
+        <span class="lab" data-cap="m2Orbits">Each world</span>
+        <span class="seg" data-cap="m2Orbits"><button id="mwsphere" class="on">Sphere</button><button id="mwtorus">Torus</button><button id="mwplate">Plate</button></span>
         <span class="lab" style="margin-left:6px">Sphere</span>
         <input type="range" id="m2morph" min="0" max="100" value="100" aria-label="M2 morph: sphere, torus, plate">
         <span class="lab">Plate</span>
@@ -1586,7 +1598,7 @@
       <div class="row">
         <span class="lab">Opacity</span>
         <input type="range" id="m2op" min="0.05" max="1" step="0.01" value="0.7" aria-label="M2 opacity">
-        <label class="field">Observer <select id="obs" aria-label="Observer"></select></label>
+        <label class="field" data-cap="m2Orbits">Observer <select id="obs" aria-label="Observer"></select></label>
       </div>
     </div>
 
@@ -1598,8 +1610,8 @@
         <button id="m2gw" title="Einstein / Peters-Mathews quadrupole gravitational-wave ripples (h+ / hx) across M² surface and Penrose heat-map tiles">GW ripples</button>
         <button id="m2x" class="on">M²x tiles</button>
         <button id="m2glyph" class="on">Inner solids</button>
-        <button id="m2nest">Every shell</button>
-        <button id="m2lag">Balance points</button>
+        <button id="m2nest" data-cap="m2Orbits">Every shell</button>
+        <button id="m2lag" data-cap="m2Orbits">Balance points</button>
       </div>
       <div class="row">
         <select id="nestcol" aria-label="Colour of the shells">
@@ -1651,16 +1663,88 @@
     </div>
   </div>
 
-  <!-- SLIM PERSISTENT TRANSPORT + 5 CLEAN TABS -->
+  <!-- ZONE 5: ONE UNIFIED, CENTERED, BALANCED COMMAND DOCK (Realm-Native Row A + Filtered Equal-Width Row B!) -->
   <div id="bar">
     <div id="audiostatus"></div>
-    <div id="transport">
-      <button id="play">Pause</button>
-      <input type="range" id="speed" min="-1.3" max="3" step="0.01" value="0.3" aria-label="Speed">
-      <span id="speedval">2.0 days/s</span>
-      <button id="hide" class="ic util-btn" title="Hide UI for recording (H)" aria-label="Hide controls">◐</button>
-      <button id="helpbtn" class="ic util-btn" data-tab="about" title="Shortcuts &amp; credits" aria-label="About">?</button>
+
+    <!-- ROW A: CONTEXT-NATIVE REALM STRIP (Only the active realm's primary bar renders!) -->
+    <div id="realm-strip" class="realm-strip">
+      <!-- 1. Orbital Theater Planet Selector Strip (Centered, single-row, balanced!) -->
+      <div id="orbital-theater-bar" class="rs-band" style="display:none;">
+        <span id="ot-planets" class="rs-group">
+          <button data-otp="earth" class="chip-btn on">Earth</button>
+          <button data-otp="mars" class="chip-btn">Mars</button>
+          <button data-otp="jupiter" class="chip-btn">Jupiter</button>
+          <button data-otp="saturn" class="chip-btn">Saturn</button>
+          <button data-otp="uranus" class="chip-btn">Uranus</button>
+          <button data-otp="neptune" class="chip-btn">Neptune</button>
+          <button data-otp="pluto" class="chip-btn">Pluto</button>
+        </span>
+        <span class="rs-sep" aria-hidden="true"></span>
+        <button id="ot-true-scale" class="chip-btn rs-accent" title="Switch between logarithmic altitude compression and true 1:1 physical distance ratios">Scale: Log</button>
+        <button id="ot-quick-layers" class="chip-btn" title="Open Planet Layers &amp; Camera Views">Views ▾</button>
+      </div>
+
+      <!-- 2. Milky Way & Cosmic Web Spatial Atlas Filter Strip (Centered, balanced!) -->
+      <div id="mw-filter-bar" class="rs-band" style="display:none;">
+        <button id="atlas-astro-btn" class="chip-btn rs-cyan" title="Toggle 3D Astrometrics Sector Grid">✦ Astrometrics</button>
+        <button id="atlas-nasa-btn" class="chip-btn rs-verd" style="display:none;" title="Toggle 4,868 confirmed NASA Exoplanet Archive host stars in 3D space">✦ NASA (4,868)</button>
+        <button id="atlas-cmb-btn" class="chip-btn rs-accent" style="display:none;" title="Toggle Cosmic Microwave Background Horizon Shell">◎ CMB</button>
+        <span class="rs-sep" aria-hidden="true"></span>
+        <span id="mw-filter-group" class="rs-group">
+          <button data-mwf="all" class="chip-btn on">All (96)</button>
+          <button data-mwf="empirical" class="chip-btn">Empirical</button>
+          <button data-mwf="systems" class="chip-btn">Systems</button>
+          <button data-mwf="nebulae" class="chip-btn">Nebulae</button>
+          <button data-mwf="blackholes" class="chip-btn">Black Holes</button>
+          <button data-mwf="frontier" class="chip-btn rs-accent">Frontier</button>
+          <button data-mwf="stories" class="chip-btn rs-violet">✦ Stories</button>
+        </span>
+        <span id="cosmos-filter-group" class="rs-group" style="display:none;">
+          <button data-mwf="all" class="chip-btn on">All (24)</button>
+          <button data-mwf="localgroup" class="chip-btn">Local Group</button>
+          <button data-mwf="galaxies" class="chip-btn">Galaxies</button>
+          <button data-mwf="quasars" class="chip-btn">Quasars</button>
+          <button data-mwf="cosmology" class="chip-btn">Cosmology</button>
+        </span>
+      </div>
+
+      <!-- 3. Sanctum Mount Point (sanctumController mounts its unified Sanctum strip directly here!) -->
+      <div id="sanctum-strip-mount" class="rs-band" style="display:none;"></div>
+
+      <!-- 4. Deep-Sky Spectrum / Lens / Nursery / Comet Quick Strip (replaces dead days/s clock on Nebulae, BH, Galaxies, Nurseries!) -->
+      <div id="deep-sky-strip" class="rs-band" style="display:none;">
+        <span id="ds-em-group" class="rs-group">
+          <button type="button" class="chip-btn" data-dsem="-2">Radio</button>
+          <button type="button" class="chip-btn" data-dsem="-1">JWST IR</button>
+          <button type="button" class="chip-btn on" data-dsem="0">Optical</button>
+          <button type="button" class="chip-btn" data-dsem="1">UV</button>
+          <button type="button" class="chip-btn" data-dsem="2">X-Ray</button>
+        </span>
+        <span id="ds-lens-group" class="rs-group">
+          <span class="rs-sep" aria-hidden="true"></span>
+          <span class="rs-lbl">Empirical</span>
+          <input id="ds-lens-slider" type="range" min="0" max="1" step="0.01" value="0" aria-label="Quick Empirical to IPT Field lens" style="width:94px;min-width:72px;">
+          <span class="rs-lbl">IPT</span>
+        </span>
+        <span id="ds-nursery-group" class="rs-group" style="display:none;">
+          <button type="button" id="ds-nurs-prev" class="chip-btn">◀ Prev</button>
+          <span id="ds-nurs-name" class="rs-lbl rs-name">Specimen</span>
+          <button type="button" id="ds-nurs-next" class="chip-btn">Next ▶</button>
+          <span class="rs-sep" aria-hidden="true"></span>
+          <button type="button" id="ds-nurs-labels" class="chip-btn">Labels</button>
+        </span>
+      </div>
+
+      <!-- 5. Orbital / Solar / Exoplanet Time Transport Strip (ONLY rendered in clock-capable realms!) -->
+      <div id="transport">
+        <button id="play">Pause</button>
+        <input type="range" id="speed" min="-1.3" max="3" step="0.01" value="0.3" aria-label="Speed">
+        <span id="speedval">2.0 days/s</span>
+      </div>
     </div>
+
+    <!-- ROW B: REALM-FILTERED EQUAL-WIDTH TABS -->
     <div id="tabs" role="tablist">
       <button data-tab="show">Scene</button>
       <button data-tab="view">Camera</button>
