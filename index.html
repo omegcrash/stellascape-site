@@ -19,28 +19,31 @@
   <meta name="twitter:description" content="Mint your 3D Personal Familiar beneath your birth sky, explore 133+ real NASA &amp; Gaia worlds, and ride the music-reactive M² Ship of the Imagination.">
   <meta name="twitter:image" content="https://www.stellascape.online/og-preview.jpg">
   <style>html,body{margin:0;padding:0;background:#03050b;color:#e8ecf8;overflow:hidden;}</style>
-  <script type="module" crossorigin src="./assets/main-D8I_NbbR.js"></script>
+  <script type="module" crossorigin src="./assets/main-BQDLjv6n.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/constants-CCnRpzce.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module-ClO8l6ZV.js">
-  <link rel="modulepreload" crossorigin href="./assets/astronomy-ClThXhbE.js">
-  <link rel="modulepreload" crossorigin href="./assets/nightSky-Dp12qOg3.js">
-  <link rel="modulepreload" crossorigin href="./assets/operators-QMQCx1ob.js">
-  <link rel="modulepreload" crossorigin href="./assets/storageStore-Bsk_nE_g.js">
-  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-BDe60iSF.js">
-  <link rel="modulepreload" crossorigin href="./assets/starStories-CCgUKvUI.js">
+  <link rel="modulepreload" crossorigin href="./assets/astronomy-KVQKUJky.js">
+  <link rel="modulepreload" crossorigin href="./assets/nightSky-BlvlL_ju.js">
+  <link rel="modulepreload" crossorigin href="./assets/operators-BIqLOKxS.js">
+  <link rel="modulepreload" crossorigin href="./assets/starStories-BqdaLVQO.js">
   <link rel="modulepreload" crossorigin href="./assets/starfield-DtVEOOeE.js">
   <link rel="modulepreload" crossorigin href="./assets/solarBodies-BkLDsldQ.js">
   <link rel="modulepreload" crossorigin href="./assets/texturesManifest-DCFk3to2.js">
-  <link rel="modulepreload" crossorigin href="./assets/stardustTrail-qe89a3N3.js">
+  <link rel="modulepreload" crossorigin href="./assets/catalog-BL922dYU.js">
   <link rel="modulepreload" crossorigin href="./assets/operatorElements-D-cbcDnF.js">
   <link rel="modulepreload" crossorigin href="./assets/operatorRegistry-EHtIT6ur.js">
+  <link rel="modulepreload" crossorigin href="./assets/storageStore-tj9ad9F-.js">
   <link rel="modulepreload" crossorigin href="./assets/gpuDiffusion-DxRfoS0o.js">
+  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-DWyqUvs0.js">
+  <link rel="modulepreload" crossorigin href="./assets/familiarDesignKey-BcJsrQm0.js">
+  <link rel="modulepreload" crossorigin href="./assets/tismProtocol-BEc4iWI2.js">
   <link rel="modulepreload" crossorigin href="./assets/terrestrialSurfaces-BEfZ1s8A.js">
   <link rel="modulepreload" crossorigin href="./assets/milkyWayWormhole-DhDFiksO.js">
   <link rel="modulepreload" crossorigin href="./assets/nasaCatalog-B4P-ZVlv.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-CM9JaalC.css">
+  <link rel="modulepreload" crossorigin href="./assets/stardustTrail-k2Cmh7S8.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-DNYzGTOr.css">
 </head>
-<body>
+<body class="ux-stage-starter">
 <div id="container"></div>
 <div id="fade"></div>
 <div id="travtip">double-tap or press H / Esc to bring the controls back</div>
@@ -85,6 +88,7 @@
       <span id="atlas-current">The Solar System</span>
       <span class="atlas-caret">▾</span>
     </button>
+    <button id="concierge-resume-pill" type="button" class="whisper-link whisper-tour-pill" title="View your 5-Room Observatory Tour progress or pick up right where you left off" style="display:none;">📖 Tour · 0/5</button>
     <span class="whisper-sep" aria-hidden="true">·</span>
     <button id="ship-mode-btn" class="whisper-link whisper-helm" title="Open Bridge Tray: Ship Form, Guided Flight &amp; Live M² Test Surface (V)" aria-expanded="false">
       <span id="ship-mode-glyph">✦</span>
@@ -116,8 +120,10 @@
   </div>
 </div>
 
-<!-- Subtle floating exit control shown ONLY while Live Concert Mode hides all HUD chrome -->
+<!-- High-contrast floating exit controls so guests can NEVER be trapped without controls or stuck in IPT wireframes -->
 <button id="concert-exit-btn" type="button" class="concert-exit-btn" title="Exit Live Concert Mode (Esc)" style="display:none;">✦ Exit Concert · Esc</button>
+<button id="bare-exit-btn" type="button" class="bare-exit-btn" title="Restore Observatory Controls (Esc or H)">✦ Show Controls · Esc</button>
+<button id="ipt-active-exit-btn" type="button" class="ipt-active-exit-btn" title="Turn off IPT 3D Wireframe Geometry & return to Photorealistic view" style="display:none;">✦ IPT Geometry: ON · Turn Off ✕</button>
 
 <!-- TISM Left-Seat Visiting Familiar Post Reader Card (managed by 2-Rail Panel Dock — features their LIVE spinning Nested Platonic!) -->
 <aside id="tism-visitor-card" class="tism-visitor-card" style="display:none;" aria-label="Visiting TISM Familiar Post">
@@ -164,11 +170,31 @@
       <button id="np-stop" class="np-btn np-close" type="button" aria-label="Stop media" title="Stop">✕</button>
     </div>
     <div id="top-util-bar" class="top-util-bar">
-      <button id="narrative-mode-btn" class="ic util-btn top-util-btn open" title="Narrative Text: Living Reveal (click text to rush · tap here for Instant Text)" aria-label="Toggle living narrative text reveal" aria-pressed="true">✎</button>
+      <button id="display-prefs-btn" class="ic util-btn top-util-btn" title="Text Size, Font &amp; Observatory Mode (Aa)" aria-label="Text size and font settings" aria-expanded="false">Aa</button>
+      <button id="narrative-mode-btn" class="ic util-btn top-util-btn" title="Narrative Text: Instant (tap for Living Typewriter)" aria-label="Toggle narrative text reveal" aria-pressed="false">✎</button>
       <button id="hide" class="ic util-btn top-util-btn" title="Pure Sky / Hide UI (H)" aria-label="Hide controls">◐</button>
       <button id="helpbtn" class="ic util-btn top-util-btn" data-tab="about" title="Shortcuts &amp; Credits" aria-label="About">?</button>
     </div>
   </div>
+  <!-- Display & Typography Popover (5 Sans-Serif Fonts × A-/A/B/C Sizes + Progressive Mode Switch) -->
+  <aside id="display-prefs-pop" class="display-prefs-pop" aria-hidden="true" aria-label="Display, Font and Observatory Mode">
+    <div class="dp-head">
+      <span class="dp-title">Display &amp; Reading</span>
+      <button id="dp-close" type="button" class="sheet-close-btn" aria-label="Close display settings">✕</button>
+    </div>
+    <div>
+      <div class="dp-label">Text Size (A Default · Step Either Way)</div>
+      <div id="dp-size-row" class="dp-size-row"></div>
+    </div>
+    <div>
+      <div class="dp-label">Sans-Serif Typeface (5 Options)</div>
+      <div id="dp-font-list" class="dp-font-list"></div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.10);padding-top:9px;">
+      <div class="dp-label">Interface Depth</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;" id="dp-stage-row"></div>
+    </div>
+  </aside>
 
   <!-- Live-Action Documentary Stage Card (stacks naturally below utility row — zero overlap!) -->
   <aside id="docent-flight-card" class="docent-flight-card" aria-hidden="true" aria-label="Live-Action Docent Flight">
@@ -185,6 +211,13 @@
     </div>
     <div id="df-title" class="df-title">Charting the Milky Way Galaxy</div>
     <p id="df-narration" class="df-narration"></p>
+    <div id="df-deeper-wrap" style="display:none;margin-bottom:8px;">
+      <div class="docent-deeper-row">
+        <button id="df-deeper-btn" type="button" class="docent-deeper-btn" aria-expanded="false">Go Deeper ▾</button>
+        <a id="df-meta-link" class="docent-meta-link" href="https://www.foolsluckstudios.com/#stellascape" target="_blank" rel="noopener noreferrer">More Info &amp; Sources ↗</a>
+      </div>
+      <div id="df-deeper-body" class="docent-deeper-body" style="display:none;"></div>
+    </div>
     <div class="df-controls">
       <div class="df-nav-grp">
         <button id="df-prev" class="chip-btn df-btn" type="button" title="Previous documentary beat">◀ Prev</button>
@@ -242,9 +275,16 @@
   </div>
   <div id="guide-frame-wrap" class="guide-frame-wrap" aria-label="Live 3D Familiar Operator Medallion"></div>
   <div class="guide-meta">
-    <div id="guide-name" class="guide-name">Solis · 24K Gold Star Heart</div>
-    <div id="guide-role" class="guide-role">59 Icosahedra · Steady Main-Sequence Suns</div>
-    <div id="guide-voice" class="guide-voice">Voice: Algieba</div>
+    <div id="guide-name" class="guide-name">Solis</div>
+    <div id="guide-role" class="guide-role">Guide to Our Sun &amp; Planets</div>
+    <div id="guide-voice" class="guide-voice" style="display:none;"></div>
+    <div id="guide-deeper-wrap" style="margin-top:6px;">
+      <div class="docent-deeper-row">
+        <button id="guide-deeper-btn" type="button" class="docent-deeper-btn" aria-expanded="false">More Geometry &amp; Lore ▾</button>
+        <a id="guide-meta-link" class="docent-meta-link" href="https://www.foolsluckstudios.com/#stellascape" target="_blank" rel="noopener noreferrer">About Guides ↗</a>
+      </div>
+      <div id="guide-deeper-body" class="docent-deeper-body" style="display:none;"></div>
+    </div>
   </div>
   <div class="guide-actions">
     <button id="guide-play" class="chip-btn guide-play-btn" title="Hear this Familiar Operator introduce itself">▶ Voice</button>
@@ -624,7 +664,7 @@
   </div>
 </aside>
 <!-- Personal Familiar Home Observatory Narrator Card (21 Atmospheric & Celestial Morphologies) -->
-<aside id="familiar-show-card" style="display:none;position:fixed;bottom:68px;left:16px;z-index:26;width:348px;max-width:calc(100vw - 32px);padding:12px 14px;border-radius:14px;background:rgba(7,10,20,0.94);border:1px solid rgba(var(--brass-rgb),0.54);box-shadow:0 16px 44px rgba(0,0,0,0.80);backdrop-filter:blur(14px);color:#f5eedc;font-family:Georgia,serif;flex-direction:column;gap:7px;" aria-label="Personal Familiar Home Observatory Card">
+<aside id="familiar-show-card" style="display:none;position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:26;width:min(680px, calc(100vw - 32px));padding:10px 14px;border-radius:14px;background:rgba(10,11,16,0.93);border:1px solid rgba(var(--brass-rgb),0.56);box-shadow:0 16px 44px rgba(0,0,0,0.82);backdrop-filter:blur(14px);color:#f5eedc;font-family:var(--ui-font-sans, system-ui, sans-serif);flex-direction:column;gap:5px;" aria-label="Personal Familiar Home Observatory Card">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
     <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">
       <span id="fsc-swatches" style="display:inline-flex;gap:3px;flex-shrink:0;"></span>
@@ -696,6 +736,9 @@
         <div style="font:600 9.5px system-ui,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#9ea9c2;margin-bottom:5px;">Jump to Station</div>
         <div id="cave-stepper" style="display:flex;flex-direction:column;gap:4px;"></div>
       </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.10);padding-top:7px;">
+        <button id="cave-menu-exit-solar" type="button" class="chip-btn" style="width:100%;text-align:center;">← Return to Solar System</button>
+      </div>
     </div>
   </div>
 </div>
@@ -709,6 +752,8 @@
     <div id="cave-offer-prompt" style="font:italic 14px/1.55 Georgia,serif;color:rgba(232,236,246,0.82);margin-bottom:12px;"></div>
     <div id="cave-offers-row" style="display:flex;flex-direction:column;max-width:590px;margin:0 auto;"></div>
     <div id="cave-passport-wrap" style="margin-top:8px;">
+      <button id="cave-exit-solar" type="button" style="background:none;border:none;color:rgba(166,226,244,0.88);font-weight:600;cursor:pointer;padding:4px 8px;">← Back to Solar System</button>
+      <span style="color:rgba(255,255,255,0.25);">·</span>
       <button id="cave-signin-btn" type="button" style="background:none;border:none;color:rgba(255,226,158,0.82);font:500 11px system-ui,sans-serif;letter-spacing:0.04em;cursor:pointer;padding:4px 8px;">◎ Sign In / Family Hub</button>
       <span style="color:rgba(255,255,255,0.25);">·</span>
       <button id="cave-passport-toggle" type="button" style="background:none;border:none;color:rgba(166,196,238,0.72);font:500 11px system-ui,sans-serif;letter-spacing:0.04em;cursor:pointer;padding:4px 8px;">✦ Restore Familiar Passport</button>
@@ -763,13 +808,14 @@
 </div>
 
 <!-- Unified Personal Familiar Drawer (Speak/Ollama + Cosmic Field Journal + 3D Forge + Identity/Passport) -->
-<aside id="companion-journal-drawer" class="cj-drawer" style="display:none;position:fixed;top:86px;left:14px;z-index:29;width:356px;max-width:calc(100vw - 28px);max-height:calc(100vh - 180px);overflow-y:auto;flex-direction:column;gap:9px;padding:13px 14px;border-radius:14px;background:rgba(7,10,20,0.96);border:1px solid rgba(var(--brass-rgb),0.52);box-shadow:0 18px 48px rgba(0,0,0,0.82);backdrop-filter:blur(14px);color:#f5eedc;font-family:Georgia,serif;" aria-label="Personal Familiar Companion">
+<aside id="companion-journal-drawer" class="cj-drawer" style="display:none;position:fixed;top:86px;left:14px;z-index:29;width:396px;max-width:calc(100vw - 28px);box-sizing:border-box;max-height:calc(100vh - 180px);overflow-y:auto;overflow-x:hidden;flex-direction:column;gap:9px;padding:13px 14px;border-radius:14px;background:rgba(9,10,17,0.96);border:1px solid rgba(var(--brass-rgb),0.48);box-shadow:0 18px 48px rgba(0,0,0,0.84);backdrop-filter:blur(14px);color:#f2ece0;font-family:var(--ui-font);" aria-label="Personal Familiar Companion">
   <div style="flex-shrink:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
     <div style="min-width:0;flex:1;">
       <div style="font:600 9.5px system-ui,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#ffd27a;">Minted Personal Familiar · Forging Locked</div>
-      <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
+      <div style="display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap;">
         <div id="cj-name" style="font:600 18px Georgia,serif;color:#fff8e8;">Companion</div>
         <button id="cj-rename-toggle" type="button" title="Rename Familiar (your immutable mint forging & TISM DID never change)" style="background:rgba(255,216,142,0.10);border:1px solid rgba(255,216,142,0.28);border-radius:6px;color:#ffd896;cursor:pointer;font-size:10px;padding:2px 6px;">✎ Rename</button>
+        <button id="cj-property-book-btn" type="button" title="Open your Observatory Property Book, Moods & Memory Tree" style="background:rgba(124,248,223,0.12);border:1px solid rgba(124,248,223,0.36);border-radius:6px;color:#9cf8ea;cursor:pointer;font-size:10px;padding:2px 7px;font-family:var(--ui-font);font-weight:600;">📖 Book</button>
       </div>
       <div id="cj-rename-row" style="display:none;margin-top:6px;gap:5px;align-items:center;">
         <input id="cj-rename-input" type="text" maxlength="32" placeholder="New name…" style="flex:1;min-width:0;padding:4px 8px;border-radius:6px;background:rgba(16,22,36,0.96);color:#fff8e8;border:1px solid rgba(255,214,136,0.44);font:italic 13px Georgia,serif;">
@@ -790,19 +836,21 @@
   <div id="cj-pane-speak" class="cj-pane" data-cjpane="speak"></div>
   <!-- TAB 2: FORGE (Living 3D Familiar Stage + 5 Savable Look Slots + Forge Studio) -->
   <div id="cj-pane-forge" class="cj-pane open" data-cjpane="forge">
-  <!-- Living 3D Minted Familiar Natural-Motion Stage -->
-  <div style="flex-shrink:0;position:relative;border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at center, rgba(16,24,44,0.92) 0%, rgba(5,8,16,0.98) 100%);border:1px solid rgba(var(--brass-rgb),0.32);">
-    <canvas id="cj-portrait-canvas" width="680" height="340" style="width:100%;height:158px;display:block;"></canvas>
-    <div id="cj-mint-badge" style="position:absolute;left:8px;top:7px;font:600 9.5px ui-monospace,Consolas,monospace;letter-spacing:0.05em;color:rgba(255,226,158,0.94);background:rgba(4,7,14,0.78);padding:2px 7px;border-radius:5px;border:1px solid rgba(255,214,132,0.32);">STL-MINT</div>
-    <div id="cj-sub" style="position:absolute;left:8px;bottom:7px;font:500 9.5px system-ui,sans-serif;color:#a6bce0;background:rgba(4,7,14,0.76);padding:2px 7px;border-radius:5px;"></div>
+  <!-- Living 3D Minted Familiar Natural-Motion Stage (Clean Unobstructed 1:1 Frame — Zero Text Overlay!) -->
+  <div style="flex-shrink:0;border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at center, rgba(24,20,22,0.92) 0%, rgba(7,8,14,0.99) 100%);border:1px solid rgba(var(--brass-rgb),0.34);">
+    <canvas id="cj-portrait-canvas" width="720" height="440" style="width:100%;height:224px;display:block;"></canvas>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 9px;background:rgba(10,10,16,0.92);border-top:1px solid rgba(var(--brass-rgb),0.18);">
+      <span id="cj-mint-badge" style="font:600 10px ui-monospace,Consolas,monospace;letter-spacing:0.04em;color:#f4dfac;">STL-MINT</span>
+      <span id="cj-sub" style="font:500 10.5px var(--ui-font);color:#cfc4ae;"></span>
+    </div>
   </div>
   <!-- Compact Familiar Finish Bar: 5 Savable Look Slots + Collapsible Forge Editor -->
-  <div style="flex-shrink:0;padding:7px 9px;border-radius:9px;background:rgba(12,17,30,0.86);border:1px solid rgba(var(--brass-rgb),0.22);display:flex;flex-direction:column;gap:6px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+  <div style="flex-shrink:0;padding:8px 10px;border-radius:9px;background:rgba(15,14,21,0.90);border:1px solid rgba(var(--brass-rgb),0.24);display:flex;flex-direction:column;gap:7px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
       <div id="cj-look-slots" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;"></div>
-      <div style="display:flex;align-items:center;gap:4px;">
-        <button id="cj-avatar-sync" type="button" class="chip-btn" title="Export your live 3D forged Familiar as a 512×512 PNG profile pic (syncs directly to TISM in Studio)" style="padding:2px 8px;font-size:9.5px;white-space:nowrap;color:#8cf6e4;border-color:rgba(124,248,223,0.34);">◈ Avatar Pic</button>
-        <button id="cj-forge-toggle" type="button" class="chip-btn" style="padding:2px 8px;font-size:9.5px;white-space:nowrap;color:#ffe4a4;border-color:rgba(255,214,132,0.36);">✦ Forge ▾</button>
+      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+        <button id="cj-avatar-sync" type="button" class="chip-btn" title="Export your live 3D forged Familiar as a 512×512 PNG profile pic (syncs directly to TISM in Studio)" style="padding:3px 8px;font-size:11px;white-space:nowrap;color:#e6dcc8;border-color:rgba(var(--brass-rgb),0.36);">◈ Avatar Pic</button>
+        <button id="cj-forge-toggle" type="button" class="chip-btn" style="padding:3px 8px;font-size:11px;white-space:nowrap;color:#f6e2ad;border-color:rgba(var(--brass-rgb),0.44);">✦ Forge ▾</button>
       </div>
     </div>
     <div id="cj-forge-body" style="display:none;flex-direction:column;gap:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.08);">
@@ -1018,9 +1066,15 @@
     </div>
     <div id="folio-beat-text" class="folio-beat-text"></div>
     <div class="folio-beat-foot">
+      <button id="folio-prev-btn" type="button" class="folio-step-btn" title="Previous note" aria-label="Previous note">◀</button>
       <div id="folio-beat-pips" class="folio-beat-pips" role="tablist" aria-label="Story beat selector"></div>
+      <button id="folio-next-btn" type="button" class="folio-step-btn" title="Next note" aria-label="Next note">Next ▶</button>
+      <button id="folio-auto-btn" type="button" class="folio-step-btn" title="Toggle hands-free auto-advance" aria-pressed="false">Auto</button>
       <span class="folio-inline-sep" aria-hidden="true">·</span>
-      <button id="folio-inline-open" type="button" class="folio-inline-link" title="Open full Celestial Observatory Folio (F)">Open Folio ↗</button>
+      <button id="folio-inline-open" type="button" class="folio-inline-link" title="Open full Celestial Observatory Folio (F)">More ↗</button>
+      <span class="folio-inline-sep" aria-hidden="true">·</span>
+      <button id="folio-font-dec" type="button" class="folio-step-btn" title="Smaller text size" aria-label="Smaller text size">A−</button>
+      <button id="folio-font-inc" type="button" class="folio-step-btn" title="Larger text size" aria-label="Larger text size">A+</button>
     </div>
   </div>
   <div id="signs"></div>
@@ -1797,5 +1851,25 @@
   </div>
   <span hidden><button id="desk"></button><button id="m2b"></button><button id="m2heat" class="on"></button></span>
 </div>
+
+<!-- Progressive Layer-1 Starter Bar (Max 5 Plain-English Controls Tailored by Visitor Archetype) -->
+<div id="starter-bar" class="starter-bar" role="region" aria-label="Quick Observatory Controls">
+  <div id="starter-hint-pill" class="starter-hint-pill" style="display:none;"></div>
+  <div id="starter-dock" class="starter-dock"></div>
+</div>
+
+<!-- 3-Door Welcome Card & Account-to-Cave Bridge Modal -->
+<div id="welcome-modal" class="welcome-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Welcome to Stellascape">
+  <div id="welcome-card" class="welcome-card"></div>
+</div>
+
+<!-- Michelin Property Concierge Book, Welcome Home Moods & Path Completion Handoff Modal -->
+<div id="concierge-book-modal" class="welcome-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Observatory Property Book & Concierge">
+  <div id="concierge-book-card" class="welcome-card cb-card"></div>
+</div>
+
+<!-- Floating Right-Rail Room BLUF & 5-Feature Concierge Walk Card (Pauseable, Zero Overlap) -->
+<aside id="concierge-room-card" class="concierge-room-card" aria-hidden="true" aria-label="Room Concierge Guide"></aside>
+
 </body>
 </html>
