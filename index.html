@@ -19,20 +19,20 @@
   <meta name="twitter:description" content="Mint your 3D Personal Familiar beneath your birth sky, explore 133+ real NASA &amp; Gaia worlds, and ride the music-reactive M² Ship of the Imagination.">
   <meta name="twitter:image" content="https://www.stellascape.online/og-preview.jpg">
   <style>html,body{margin:0;padding:0;background:#03050b;color:#e8ecf8;overflow:hidden;}</style>
-  <script type="module" crossorigin src="./assets/main-C8CEg3bi.js"></script>
+  <script type="module" crossorigin src="./assets/main-BsxZQdO0.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/constants-CCnRpzce.js">
   <link rel="modulepreload" crossorigin href="./assets/ephemeris-BOfJMRI9.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module-9m266HQl.js">
   <link rel="modulepreload" crossorigin href="./assets/astronomy-KVQKUJky.js">
   <link rel="modulepreload" crossorigin href="./assets/nightSky-CR-FXWEA.js">
   <link rel="modulepreload" crossorigin href="./assets/operators-DMFZu233.js">
-  <link rel="modulepreload" crossorigin href="./assets/starStories-Cw42YSO9.js">
+  <link rel="modulepreload" crossorigin href="./assets/starStories-Bgggc4aE.js">
   <link rel="modulepreload" crossorigin href="./assets/starfield-DtVEOOeE.js">
   <link rel="modulepreload" crossorigin href="./assets/solarBodies-n0Q5lnIK.js">
   <link rel="modulepreload" crossorigin href="./assets/texturesManifest-DCFk3to2.js">
   <link rel="modulepreload" crossorigin href="./assets/catalog-BL922dYU.js">
   <link rel="modulepreload" crossorigin href="./assets/operatorElements-D-cbcDnF.js">
-  <link rel="modulepreload" crossorigin href="./assets/operatorRegistry-EHtIT6ur.js">
+  <link rel="modulepreload" crossorigin href="./assets/operatorRegistry-N_y2LC2B.js">
   <link rel="modulepreload" crossorigin href="./assets/storageStore-tj9ad9F-.js">
   <link rel="modulepreload" crossorigin href="./assets/gpuDiffusion-CkE6x-6u.js">
   <link rel="modulepreload" crossorigin href="./assets/caveCatalog-Bsvb5hHX.js">
@@ -42,7 +42,7 @@
   <link rel="modulepreload" crossorigin href="./assets/milkyWayWormhole-C7YhS4La.js">
   <link rel="modulepreload" crossorigin href="./assets/nasaCatalog-B4P-ZVlv.js">
   <link rel="modulepreload" crossorigin href="./assets/stardustTrail-k2Cmh7S8.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-DNYzGTOr.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-JRTejaHE.css">
 </head>
 <body class="ux-stage-starter">
 <div id="container"></div>
@@ -90,6 +90,14 @@
       <span class="atlas-caret">▾</span>
     </button>
     <button id="concierge-resume-pill" type="button" class="whisper-link whisper-tour-pill" title="View your 5-Room Observatory Tour progress or pick up right where you left off" style="display:none;">📖 Tour · 0/5</button>
+    <select id="sky-hud-culture-select" data-sky-culture-select class="whisper-link sky-culture-hud-pill" aria-label="World Sky Culture" title="Switch which culture's illuminated constellations appear overhead">
+      <option value="western">✦ Western · 12 Zodiac</option>
+      <option value="polynesian">✦ Polynesian Sky</option>
+      <option value="chinese">✦ Chinese Four Symbols</option>
+      <option value="kamilaroi">✦ Kamilaroi · Emu</option>
+      <option value="andean">✦ Andean · Inca</option>
+      <option value="egyptian">✦ Ancient Egyptian</option>
+    </select>
     <span class="whisper-sep" aria-hidden="true">·</span>
     <button id="ship-mode-btn" class="whisper-link whisper-helm" title="Open Bridge Tray: Ship Form, Guided Flight &amp; Live M² Test Surface (V)" aria-expanded="false">
       <span id="ship-mode-glyph">✦</span>
@@ -362,6 +370,19 @@
   body.broadcast-mode #account-hub-btn, body.broadcast-mode #top-util-bar, body.broadcast-mode #bar, body.broadcast-mode #panel, body.broadcast-mode #atlas-bar, body.broadcast-mode #night-sky-bar { display: none !important; }
   /* Clean Observatory Brand Layout in Backyard Night Sky (?system=sky): centered Zone 2 header + zero collisions! */
   body.sky-mode #form, body.sky-mode #drive, body.sky-mode #mooninfo { display: none !important; }
+  .sky-culture-hud-pill {
+    display: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(12, 18, 34, 0.86);
+    border: 1px solid rgba(255, 210, 122, 0.44);
+    color: #ffe8b0;
+    font: 600 11.5px system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  .sky-culture-hud-pill option { background: #0c1222; color: #f5ebd4; }
+  body.sky-mode:not(.star-story-active) .sky-culture-hud-pill { display: inline-flex; }
   body.sky-mode #bar { display: none !important; }
   body.sky-mode #panel {
     bottom: 66px !important;
@@ -501,6 +522,27 @@
     <span id="sky-bortle-val" style="min-width:16px;text-align:right;color:#ffe29c;font:700 12px ui-monospace,monospace;">1</span>
   </div>
   <div id="sky-active-shower-pill" style="display:none;align-items:center;justify-content:space-between;gap:8px;padding:5px 9px;border-radius:8px;background:rgba(14,24,38,0.88);border:1px solid rgba(var(--fam-heart-rgb, 124, 248, 223),0.34);font:500 10.5px system-ui,sans-serif;color:#a8ffe8;"></div>
+  <div style="display:flex;flex-direction:column;gap:6px;padding:7px 9px;border-radius:8px;background:rgba(14,20,34,0.88);border:1px solid rgba(var(--brass-rgb),0.30);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+      <span style="font:600 10px system-ui,sans-serif;letter-spacing:0.10em;text-transform:uppercase;color:#ffd27a;">✦ World Sky Culture</span>
+      <span style="font:500 9.5px system-ui,sans-serif;color:#9efce8;">The stars belong to all of us</span>
+    </div>
+    <div id="sky-culture-bar" style="display:flex;flex-wrap:wrap;gap:4px;">
+      <button type="button" class="chip-btn on" data-sky-culture="western" style="padding:3px 8px;font-size:10.5px;">Western / IAU</button>
+      <button type="button" class="chip-btn" data-sky-culture="polynesian" style="padding:3px 8px;font-size:10.5px;color:#7cf8df;">Polynesian</button>
+      <button type="button" class="chip-btn" data-sky-culture="chinese" style="padding:3px 8px;font-size:10.5px;color:#ffb4e0;">Chinese</button>
+      <button type="button" class="chip-btn" data-sky-culture="kamilaroi" style="padding:3px 8px;font-size:10.5px;color:#ffd89a;">Kamilaroi (Emu)</button>
+      <button type="button" class="chip-btn" data-sky-culture="andean" style="padding:3px 8px;font-size:10.5px;color:#9ee8ff;">Andean / Inca</button>
+      <button type="button" class="chip-btn" data-sky-culture="egyptian" style="padding:3px 8px;font-size:10.5px;color:#ffe082;">Egyptian</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding-top:4px;border-top:1px solid rgba(255,255,255,0.07);">
+      <span style="font:600 9.5px system-ui,sans-serif;color:#a8b8d6;margin-right:2px;">Art Style:</span>
+      <button type="button" class="chip-btn on" data-sky-art="velvet" style="padding:2px 7px;font-size:10px;" title="Style C — High-Contrast Midnight Velvet + Ivory Gold">Velvet (C)</button>
+      <button type="button" class="chip-btn" data-sky-art="gold" style="padding:2px 7px;font-size:10px;color:#ffda8a;" title="Style A — Hevelius Gilded Engraving">Gold (A)</button>
+      <button type="button" class="chip-btn" data-sky-art="starlight" style="padding:2px 7px;font-size:10px;color:#a8e8ff;" title="Style B — Celestial Starlight Cyan Woodcut">Starlight (B)</button>
+      <button type="button" class="chip-btn" data-sky-art="lines" style="padding:2px 7px;font-size:10px;color:#c2cde0;" title="Purist — Star-to-Star Constellation Lines Only">Lines Only</button>
+    </div>
+  </div>
   <div style="display:flex;flex-wrap:wrap;gap:5px;">
     <button id="sky-const" class="chip-btn on" style="padding:4px 8px;font-size:11px;">Constellations</button>
     <button id="sky-grid" class="chip-btn on" style="padding:4px 8px;font-size:11px;color:#8ceeff;">Alt-Az Grid</button>
@@ -697,19 +739,27 @@
 </aside>
 <!-- Star Stories Cultural Storybook Picker Drawer (Inside Backyard Night Sky) -->
 <div id="star-stories-drawer" style="display:none;position:fixed;bottom:66px;right:16px;z-index:26;width:368px;max-width:calc(100vw - 32px);max-height:68vh;overflow-y:auto;padding:13px 15px;border-radius:13px;background:rgba(9,13,24,0.95);border:1px solid rgba(255,210,122,0.48);box-shadow:0 16px 44px rgba(0,0,0,0.72);backdrop-filter:blur(14px);color:#f3ebd6;">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-    <span style="font:600 10.5px system-ui,sans-serif;letter-spacing:0.13em;text-transform:uppercase;color:#ffd27a;">✦ Star Stories</span>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+    <span style="font:600 10.5px system-ui,sans-serif;letter-spacing:0.13em;text-transform:uppercase;color:#ffd27a;white-space:nowrap;">✦ Star Stories</span>
+    <select id="ss-culture-select" data-sky-culture-select aria-label="World Sky Culture" title="Switch which world culture's illuminated constellations appear overhead" style="flex:1;min-width:138px;max-width:210px;padding:3px 10px;border-radius:999px;background:rgba(16,23,40,0.96);color:#ffe8b0;border:1px solid rgba(255,210,122,0.52);font:600 11px system-ui,sans-serif;cursor:pointer;">
+      <option value="western">✦ Western · 12 Zodiac</option>
+      <option value="polynesian">✦ Polynesian Sky</option>
+      <option value="chinese">✦ Chinese Four Symbols</option>
+      <option value="kamilaroi">✦ Kamilaroi · Emu</option>
+      <option value="andean">✦ Andean · Inca</option>
+      <option value="egyptian">✦ Ancient Egyptian</option>
+    </select>
     <div style="display:inline-flex;align-items:center;gap:6px;">
       <button id="sky-cave-btn" class="chip-btn" style="padding:3px 8px;font-size:10px;border-radius:999px;white-space:nowrap;border-color:rgba(255,152,78,0.52);color:#ffc98c;" title="Walk Out of the Cave — Forge Your Personal Familiar">🔥 Enter Cave</button>
       <button id="ss-drawer-close" style="background:none;border:none;color:#b8b2a2;cursor:pointer;font-size:15px;">✕</button>
     </div>
   </div>
   <div style="font:400 11.5px/1.45 system-ui,sans-serif;color:#b8c2d8;margin-bottom:8px;">
-    Falling stars peel off from the real sky to condense into animated constellation figures overhead.
+    The stars belong to all of us — explore 6 world sky cultures, museum-grade illuminated constellations, and 82 Cave stories overhead.
   </div>
   <div style="display:flex;gap:4px;margin-bottom:8px;">
     <button id="ss-tab-history" class="chip-btn on" style="flex:1;padding:5px 6px;font-size:10.5px;color:#9efce8;">⏳ History (24)</button>
-    <button id="ss-tab-featured" class="chip-btn" style="flex:1;padding:5px 6px;font-size:10.5px;">✦ Myths (3)</button>
+    <button id="ss-tab-featured" class="chip-btn" style="flex:1;padding:5px 6px;font-size:10.5px;">✦ Myths (6)</button>
     <button id="ss-tab-cave" class="chip-btn" style="flex:1;padding:5px 6px;font-size:10.5px;color:#ffd296;">🔥 Cave (82)</button>
   </div>
   <input id="ss-search" type="search" placeholder="Filter by comet, year, shower, supernova, or culture (Halley, 1859, Geminids)…" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:6px 9px;border-radius:7px;background:rgba(16,22,36,0.94);color:#eef4ff;border:1px solid rgba(255,210,122,0.34);font:400 11.5px system-ui,sans-serif;">
@@ -718,10 +768,14 @@
 
 <!-- Quiet Top-Right Options Drawer for Out of the Cave (keeps the void spotless & romantic!) -->
 <div id="cave-menu-wrap" style="display:none;position:fixed;top:16px;right:18px;z-index:28;">
-  <button id="cave-menu-toggle" type="button" title="Storyteller Options & Score" style="background:rgba(12,14,22,0.58);color:rgba(245,232,202,0.78);border:1px solid rgba(255,220,152,0.24);border-radius:999px;padding:5px 12px;font:500 12px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);">♪ · ⋯</button>
+  <div style="display:inline-flex;align-items:center;gap:6px;">
+    <button id="cave-voice-pill" type="button" title="Toggle Kokoro Studio Storyteller Narration" style="background:rgba(12,14,22,0.72);color:#ffe4a6;border:1px solid rgba(255,212,134,0.44);border-radius:999px;padding:5px 12px;font:600 11.5px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);">🔊 Voice On</button>
+    <button id="cave-menu-toggle" type="button" title="Storyteller Options & Score" style="background:rgba(12,14,22,0.58);color:rgba(245,232,202,0.78);border:1px solid rgba(255,220,152,0.24);border-radius:999px;padding:5px 12px;font:500 12px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);">♪ · ⋯</button>
+  </div>
   <div id="cave-menu-pop" style="display:none;position:absolute;top:calc(100% + 8px);right:0;width:258px;padding:12px;border-radius:12px;background:rgba(10,12,20,0.94);border:1px solid rgba(255,210,128,0.34);box-shadow:0 14px 36px rgba(0,0,0,0.75);backdrop-filter:blur(12px);color:#f3ebd6;">
     <div style="font:600 10px system-ui,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#ffd27a;margin-bottom:8px;">Out of the Cave Options</div>
     <div style="display:flex;flex-direction:column;gap:7px;">
+      <button id="cave-voice-btn" class="chip-btn on" style="padding:5px 9px;font-size:11px;text-align:left;color:#ffe6a8;">🔊 Storyteller Voice: On</button>
       <button id="cave-music-btn" class="chip-btn on" style="padding:5px 9px;font-size:11px;text-align:left;color:#ffd89c;">♪ Score</button>
       <select id="cave-audience" aria-label="Story audience" style="background:rgba(20,22,30,0.95);color:#f0e4cc;border:1px solid rgba(255,176,92,0.34);border-radius:6px;padding:5px 8px;font:500 11px system-ui,sans-serif;">
         <option value="all">Stories: All (82)</option>
@@ -1038,7 +1092,15 @@
       <button id="ss-voice" class="chip-btn on" style="padding:4px 8px;font-size:11px;" title="Toggle Docent Spoken Narration">🔊 Voice</button>
       <span id="ss-pips" style="display:inline-flex;gap:4px;margin-left:6px;align-items:center;"></span>
     </div>
-    <button id="ss-fly-dest" class="chip-btn" style="padding:4px 11px;font-size:11.5px;border-color:rgba(124,248,223,0.62);color:#7cf8df;">Fly to Orion Nebula (M42) →</button>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <div id="ss-art-bar" style="display:inline-flex;gap:3px;align-items:center;" title="Switch constellation legibility style live">
+        <button type="button" class="chip-btn on" data-sky-art="velvet" style="padding:2px 6px;font-size:9.5px;">Velvet C</button>
+        <button type="button" class="chip-btn" data-sky-art="gold" style="padding:2px 6px;font-size:9.5px;color:#ffda8a;">Gold A</button>
+        <button type="button" class="chip-btn" data-sky-art="starlight" style="padding:2px 6px;font-size:9.5px;color:#a8e8ff;">Cyan B</button>
+        <button type="button" class="chip-btn" data-sky-art="lines" style="padding:2px 6px;font-size:9.5px;color:#c2cde0;">Lines</button>
+      </div>
+      <button id="ss-fly-dest" class="chip-btn" style="padding:4px 11px;font-size:11.5px;border-color:rgba(124,248,223,0.62);color:#7cf8df;">Fly to Orion Nebula (M42) →</button>
+    </div>
   </div>
 </div>
 <!-- Floating Interactive Spatial Atlas Dive Card (Milky Way & Cosmic Atlas click-to-enter) -->
