@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Mint your 3D Personal Familiar beneath your birth sky, explore 133+ real NASA &amp; Gaia worlds, and ride the music-reactive M² Ship of the Imagination.">
   <meta name="twitter:image" content="https://www.stellascape.online/og-preview.jpg">
   <style>html,body{margin:0;padding:0;background:#03050b;color:#e8ecf8;overflow:hidden;}</style>
-  <script type="module" crossorigin src="./assets/main-BsxZQdO0.js"></script>
+  <script type="module" crossorigin src="./assets/main-DMOhU0WI.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/constants-CCnRpzce.js">
   <link rel="modulepreload" crossorigin href="./assets/ephemeris-BOfJMRI9.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module-9m266HQl.js">
@@ -32,16 +32,16 @@
   <link rel="modulepreload" crossorigin href="./assets/texturesManifest-DCFk3to2.js">
   <link rel="modulepreload" crossorigin href="./assets/catalog-BL922dYU.js">
   <link rel="modulepreload" crossorigin href="./assets/operatorElements-D-cbcDnF.js">
-  <link rel="modulepreload" crossorigin href="./assets/operatorRegistry-N_y2LC2B.js">
-  <link rel="modulepreload" crossorigin href="./assets/storageStore-tj9ad9F-.js">
+  <link rel="modulepreload" crossorigin href="./assets/operatorRegistry-D56_qFhc.js">
+  <link rel="modulepreload" crossorigin href="./assets/storageStore-B3g09hzO.js">
   <link rel="modulepreload" crossorigin href="./assets/gpuDiffusion-CkE6x-6u.js">
-  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-Bsvb5hHX.js">
-  <link rel="modulepreload" crossorigin href="./assets/familiarDesignKey-Blvu7csx.js">
-  <link rel="modulepreload" crossorigin href="./assets/tismProtocol-tAJEVPuU.js">
+  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-DxOl2FsP.js">
+  <link rel="modulepreload" crossorigin href="./assets/familiarDesignKey-D5CZq6xX.js">
+  <link rel="modulepreload" crossorigin href="./assets/tismProtocol-CmIpTkrR.js">
   <link rel="modulepreload" crossorigin href="./assets/terrestrialSurfaces-DujekmsA.js">
   <link rel="modulepreload" crossorigin href="./assets/milkyWayWormhole-C7YhS4La.js">
   <link rel="modulepreload" crossorigin href="./assets/nasaCatalog-B4P-ZVlv.js">
-  <link rel="modulepreload" crossorigin href="./assets/stardustTrail-k2Cmh7S8.js">
+  <link rel="modulepreload" crossorigin href="./assets/stardustTrail-DjtqTcIu.js">
   <link rel="stylesheet" crossorigin href="./assets/main-JRTejaHE.css">
 </head>
 <body class="ux-stage-starter">
@@ -91,6 +91,7 @@
     </button>
     <button id="concierge-resume-pill" type="button" class="whisper-link whisper-tour-pill" title="View your 5-Room Observatory Tour progress or pick up right where you left off" style="display:none;">📖 Tour · 0/5</button>
     <select id="sky-hud-culture-select" data-sky-culture-select class="whisper-link sky-culture-hud-pill" aria-label="World Sky Culture" title="Switch which culture's illuminated constellations appear overhead">
+      <option value="none">✦ Pure Sky · Off</option>
       <option value="western">✦ Western · 12 Zodiac</option>
       <option value="polynesian">✦ Polynesian Sky</option>
       <option value="chinese">✦ Chinese Four Symbols</option>
@@ -320,6 +321,7 @@
       <div id="guide-answer-text" class="guide-answer-text"></div>
       <div class="guide-answer-foot">
         <span id="guide-answer-src" class="guide-answer-src"></span>
+        <button id="guide-answer-voice" class="chip-btn guide-log-btn" type="button" aria-pressed="true" title="Mute the spoken answers">🔊 Voice On</button>
         <button id="guide-log-btn" class="chip-btn guide-log-btn" type="button" title="Save this Operator answer to your Cosmic Field Journal">✎ Log</button>
       </div>
     </div>
@@ -414,7 +416,7 @@
   }
   body.sky-mode #top { top: 14px !important; }
   body.sky-mode #ticker { margin-top: 6px !important; transition: opacity 0.45s ease; }
-  body.sky-mode.ipt-show-live #ticker { opacity: 0 !important; pointer-events: none !important; }
+  body.sky-mode.ipt-show-live:not(.concierge-guiding) #ticker { opacity: 0 !important; pointer-events: none !important; }
   .sheet-close-btn {
     margin-left: auto;
     padding: 3px 8px !important;
@@ -528,6 +530,7 @@
       <span style="font:500 9.5px system-ui,sans-serif;color:#9efce8;">The stars belong to all of us</span>
     </div>
     <div id="sky-culture-bar" style="display:flex;flex-wrap:wrap;gap:4px;">
+      <button type="button" class="chip-btn" data-sky-culture="none" style="padding:3px 8px;font-size:10.5px;color:#c2cde0;" title="Hide all constellation lines, labels, and artwork for pure stargazing">Pure Sky · Off</button>
       <button type="button" class="chip-btn on" data-sky-culture="western" style="padding:3px 8px;font-size:10.5px;">Western / IAU</button>
       <button type="button" class="chip-btn" data-sky-culture="polynesian" style="padding:3px 8px;font-size:10.5px;color:#7cf8df;">Polynesian</button>
       <button type="button" class="chip-btn" data-sky-culture="chinese" style="padding:3px 8px;font-size:10.5px;color:#ffb4e0;">Chinese</button>
@@ -742,6 +745,7 @@
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
     <span style="font:600 10.5px system-ui,sans-serif;letter-spacing:0.13em;text-transform:uppercase;color:#ffd27a;white-space:nowrap;">✦ Star Stories</span>
     <select id="ss-culture-select" data-sky-culture-select aria-label="World Sky Culture" title="Switch which world culture's illuminated constellations appear overhead" style="flex:1;min-width:138px;max-width:210px;padding:3px 10px;border-radius:999px;background:rgba(16,23,40,0.96);color:#ffe8b0;border:1px solid rgba(255,210,122,0.52);font:600 11px system-ui,sans-serif;cursor:pointer;">
+      <option value="none">✦ Pure Sky · Off</option>
       <option value="western">✦ Western · 12 Zodiac</option>
       <option value="polynesian">✦ Polynesian Sky</option>
       <option value="chinese">✦ Chinese Four Symbols</option>
@@ -870,11 +874,18 @@
       <div style="display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap;">
         <div id="cj-name" style="font:600 18px Georgia,serif;color:#fff8e8;">Companion</div>
         <button id="cj-rename-toggle" type="button" title="Rename Familiar (your immutable mint forging & TISM DID never change)" style="background:rgba(255,216,142,0.10);border:1px solid rgba(255,216,142,0.28);border-radius:6px;color:#ffd896;cursor:pointer;font-size:10px;padding:2px 6px;">✎ Rename</button>
+        <button id="cj-voice-toggle" type="button" title="Choose how your Familiar sounds" aria-expanded="false" aria-controls="cj-voice-row" style="background:rgba(255,216,142,0.10);border:1px solid rgba(255,216,142,0.28);border-radius:6px;color:#ffd896;cursor:pointer;font-size:10px;padding:2px 6px;">🔊 Voice</button>
         <button id="cj-property-book-btn" type="button" title="Open your Observatory Property Book, Moods & Memory Tree" style="background:rgba(124,248,223,0.12);border:1px solid rgba(124,248,223,0.36);border-radius:6px;color:#9cf8ea;cursor:pointer;font-size:10px;padding:2px 7px;font-family:var(--ui-font);font-weight:600;">📖 Book</button>
       </div>
       <div id="cj-rename-row" style="display:none;margin-top:6px;gap:5px;align-items:center;">
         <input id="cj-rename-input" type="text" maxlength="32" placeholder="New name…" style="flex:1;min-width:0;padding:4px 8px;border-radius:6px;background:rgba(16,22,36,0.96);color:#fff8e8;border:1px solid rgba(255,214,136,0.44);font:italic 13px Georgia,serif;">
         <button id="cj-rename-save" type="button" class="chip-btn on" style="padding:4px 9px;font-size:10.5px;color:#ffe6a8;">Save</button>
+      </div>
+      <div id="cj-voice-row" style="display:none;margin-top:6px;">
+        <div style="font:600 9px system-ui,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#c9b98f;margin-bottom:4px;">Voice</div>
+        <div id="cj-voice-choices" role="radiogroup" aria-label="Familiar voice" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+        <div style="font:600 9px system-ui,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#c9b98f;margin:7px 0 4px;">Pace</div>
+        <div id="cj-pace-choices" role="radiogroup" aria-label="Familiar speaking pace" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
       </div>
       <div id="cj-sky-meta" style="font:italic 11px Georgia,serif;color:#ffd996;margin-top:2px;"></div>
     </div>
@@ -1933,6 +1944,6 @@
 
 <!-- Floating Right-Rail Room BLUF & 5-Feature Concierge Walk Card (Pauseable, Zero Overlap) -->
 <aside id="concierge-room-card" class="concierge-room-card" aria-hidden="true" aria-label="Room Concierge Guide"></aside>
-
+
 </body>
 </html>
