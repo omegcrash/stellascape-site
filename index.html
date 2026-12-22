@@ -19,30 +19,32 @@
   <meta name="twitter:description" content="Mint your 3D Personal Familiar beneath your birth sky, explore 133+ real NASA &amp; Gaia worlds, and ride the music-reactive M² Ship of the Imagination.">
   <meta name="twitter:image" content="https://www.stellascape.online/og-preview.jpg">
   <style>html,body{margin:0;padding:0;background:#03050b;color:#e8ecf8;overflow:hidden;}</style>
-  <script type="module" crossorigin src="./assets/main-2eVgLX6a.js"></script>
+  <script type="module" crossorigin src="./assets/main-DnbKX2zi.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/constants-CCnRpzce.js">
   <link rel="modulepreload" crossorigin href="./assets/ephemeris-BOfJMRI9.js">
-  <link rel="modulepreload" crossorigin href="./assets/three.module-9m266HQl.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.core-850zSwc6.js">
   <link rel="modulepreload" crossorigin href="./assets/astronomy-KVQKUJky.js">
-  <link rel="modulepreload" crossorigin href="./assets/nightSky-CR-FXWEA.js">
-  <link rel="modulepreload" crossorigin href="./assets/operators-DMFZu233.js">
-  <link rel="modulepreload" crossorigin href="./assets/starStories-DwgftZjQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/nightSky-CLauEty3.js">
+  <link rel="modulepreload" crossorigin href="./assets/operators-BMMDwsCb.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-Cv4vpqVQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/starStories-CGJvGiq1.js">
   <link rel="modulepreload" crossorigin href="./assets/starfield-DtVEOOeE.js">
-  <link rel="modulepreload" crossorigin href="./assets/texturesManifest-Cx-JMYKb.js">
-  <link rel="modulepreload" crossorigin href="./assets/terrestrialSurfaces-BFGvq0x6.js">
+  <link rel="modulepreload" crossorigin href="./assets/volumetricQuality-BxkhZy23.js">
+  <link rel="modulepreload" crossorigin href="./assets/texturesManifest-ZR6OqTA0.js">
+  <link rel="modulepreload" crossorigin href="./assets/terrestrialSurfaces-B_7r7nxS.js">
   <link rel="modulepreload" crossorigin href="./assets/solarBodies-n0Q5lnIK.js">
   <link rel="modulepreload" crossorigin href="./assets/catalog-BL922dYU.js">
   <link rel="modulepreload" crossorigin href="./assets/operatorElements-D-cbcDnF.js">
   <link rel="modulepreload" crossorigin href="./assets/operatorRegistry-CNmgQU03.js">
-  <link rel="modulepreload" crossorigin href="./assets/storageStore-B3g09hzO.js">
-  <link rel="modulepreload" crossorigin href="./assets/gpuDiffusion-CkE6x-6u.js">
-  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-DxOl2FsP.js">
-  <link rel="modulepreload" crossorigin href="./assets/familiarDesignKey-D5CZq6xX.js">
-  <link rel="modulepreload" crossorigin href="./assets/tismProtocol-CmIpTkrR.js">
-  <link rel="modulepreload" crossorigin href="./assets/milkyWayWormhole-C7YhS4La.js">
+  <link rel="modulepreload" crossorigin href="./assets/storageStore-CaTcHETR.js">
+  <link rel="modulepreload" crossorigin href="./assets/gpuDiffusion-Gt2Z-wue.js">
+  <link rel="modulepreload" crossorigin href="./assets/caveCatalog-CC1TxF78.js">
+  <link rel="modulepreload" crossorigin href="./assets/familiarDesignKey-CQfrb2kQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/tismProtocol-D0D5IAk4.js">
+  <link rel="modulepreload" crossorigin href="./assets/milkyWayWormhole-CQqblAig.js">
   <link rel="modulepreload" crossorigin href="./assets/nasaCatalog-B4P-ZVlv.js">
-  <link rel="modulepreload" crossorigin href="./assets/stardustTrail-DjtqTcIu.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-Dvo0pUTU.css">
+  <link rel="modulepreload" crossorigin href="./assets/stardustTrail-tZQB30qI.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-BL4fUu81.css">
 </head>
 <body class="ux-stage-starter">
 <div id="container"></div>
@@ -1134,6 +1136,7 @@
   <div id="date"></div>
   <div id="form"></div>
   <div id="ticker" class="folio-beat" aria-label="Celestial Folio narrative beats">
+    <div id="exo-spec-pill" class="exo-spec-pill" style="display:none"></div>
     <div class="folio-beat-head">
       <span class="folio-beat-line"></span>
       <span id="folio-beat-label" class="folio-beat-label">I · CHRONICLE</span>
@@ -1350,6 +1353,17 @@
           <button id="qual-cinema" title="96-step zero-jitter 4K Cinema volumetric raymarching for hero stills &amp; filming">Cinema 4K</button>
         </div>
       </div>
+      <div class="preset-bar" style="margin-top:6px;flex-wrap:wrap;gap:6px">
+        <span class="lab preset-lab">HDR Bloom</span>
+        <div class="seg" role="group" aria-label="HDR optical bloom preset">
+          <button id="bloom-off" title="Disable optical bloom (pure razor-sharp optics)">Off</button>
+          <button id="bloom-subtle" title="Gentle 50% optical bloom">Subtle</button>
+          <button id="bloom-cinema" class="on" title="Balanced 100% Cinema HDR bloom (default)">Cinema</button>
+          <button id="bloom-radiant" title="Lush 140% starlight &amp; nebula bloom">Radiant</button>
+        </div>
+        <input type="range" id="bloom-slider" min="0" max="150" step="5" value="100" aria-label="HDR Bloom intensity" style="width:92px;min-width:72px">
+        <span class="lab dim" id="bloom-val" style="min-width:34px">100%</span>
+      </div>
 
       <div id="cometui" class="subcard" style="display:none">
         <div class="gt">Comet Archetype</div>
@@ -1489,6 +1503,7 @@
         <button id="milky" class="on">Milky Way</button>
         <button id="starwrap" class="on">3D Starfield</button>
         <button id="nebulab" class="on" data-cap="nebulaLens">Nebulae</button>
+        <button id="orbits-sky-mirror" data-cap="orbits" title="Toggle orbital rings &amp; height drop-lines">Orbits</button>
         <button id="labels">Names</button>
         <button id="tickerbtn" class="on" data-cap="docent">Folio beats</button>
         <button id="constl" data-cap="solarOnly">Constellations</button>
@@ -1827,8 +1842,8 @@
     </div>
     <div class="gt">Data, Software &amp; Motion Credits</div>
     <div class="lab note">
-      <strong>Sky &amp; Maps:</strong> 8K Milky Way — NASA Goddard SVS Deep Star Maps 2020 (ESA Gaia DR2, Public Domain) · Extragalactic Deep Field — NASA, ESA, H. Teplitz &amp; M. Rafelski (IPAC/Caltech), A. Koekemoer (STScI), R. Windhorst (ASU) &amp; Z. Levay (STScI) (Hubble Ultra Deep Field 2014, CC BY 4.0) · Planet maps — Solar System Scope (CC BY 4.0) &amp; custom 2K exoplanet/TNO skins · Moon maps — NASA/JPL/USGS &amp; Celestia Contributors (CC BY) · Stars &amp; Exoplanets — Olaf Frohn (d3-celestial), ESA Gaia DR3 &amp; NASA Exoplanet Archive (Caltech/IPAC).<br>
-      <strong>Ephemeris, Audio &amp; Satellites:</strong> <em>astronomy-engine</em> by Don Cross (MIT) · <em>satellite.js</em> by Shashwat Kandadai &amp; contributors (MIT) · Live SGP4 orbital elements via CelesTrak (Dr. T.S. Kelso, celestrak.org) · Three.js (mrdoob &amp; contributors, MIT) · Webamp (Jordan Eldredge &amp; contributors, MIT).<br>
+      <strong>Sky &amp; Maps:</strong> 8K Milky Way — NASA Goddard SVS Deep Star Maps 2020 (ESA Gaia DR2, Public Domain) · Extragalactic Deep Field — NASA, ESA, H. Teplitz &amp; M. Rafelski (IPAC/Caltech), A. Koekemoer (STScI), R. Windhorst (ASU) &amp; Z. Levay (STScI) (Hubble Ultra Deep Field 2014, CC BY 4.0) · Planet maps &amp; DEMs — Solar System Scope (CC BY 4.0), NASA PDS Geosciences Node (MGS MOLA &amp; LRO LOLA), USGS Astrogeology Science Center / Astropedia (MESSENGER 665m Mercury DEM, New Horizons 300m Pluto/Charon DEMs &amp; mosaics, Voyager/Galileo/Cassini moon mosaics, Public Domain) &amp; Celestia Contributors (CC BY) · Stars &amp; Exoplanets — Olaf Frohn (d3-celestial), ESA Gaia DR3 &amp; NASA Exoplanet Archive (Caltech/IPAC).<br>
+      <strong>Ephemeris, Rendering &amp; Satellites:</strong> <em>astronomy-engine</em> by Don Cross (MIT) · <em>satellite.js</em> by Shashwat Kandadai &amp; contributors (MIT) · Live SGP4 orbital elements via CelesTrak (Dr. T.S. Kelso, celestrak.org) · Three.js (mrdoob &amp; contributors, MIT) · pmndrs/postprocessing (Zlib) · Khronos Group KTX2 / Basis Universal (Apache-2.0) · Webamp (Jordan Eldredge &amp; contributors, MIT).<br>
       <strong>Motion Capture (Out of the Cave &amp; Star Stories):</strong> Motion capture data obtained from <em>mocap.cs.cmu.edu</em> (Carnegie Mellon University Graphics Lab), created with funding from NSF EIA-0196217; BVH conversion via Bruce Hahn (cgspeed) &amp; una-dinosauria/cmu-mocap.<br>
       <strong>Cultural Traditions &amp; Original Works:</strong> World star traditions are attributed to their named peoples (living-tradition scripts reviewed with community culture-bearers prior to public voice recording). Stellascape engine, Out of the Cave scripts, and original instrumental score by George Foley / Fool’s Luck Studios.
     </div>
@@ -1860,6 +1875,8 @@
 
       <!-- 2. Milky Way & Cosmic Web Spatial Atlas Filter Strip (Centered, balanced!) -->
       <div id="mw-filter-bar" class="rs-band" style="display:none;">
+        <button id="atlas-orbits-btn" class="chip-btn" title="Toggle Galactic orbit rings &amp; vertical midplane plumb lines">Orbits</button>
+        <button id="atlas-names-btn" class="chip-btn on" title="Toggle destination name labels">Names</button>
         <button id="atlas-astro-btn" class="chip-btn rs-cyan" title="Toggle 3D Astrometrics Sector Grid">✦ Astrometrics</button>
         <button id="atlas-nasa-btn" class="chip-btn rs-verd" style="display:none;" title="Toggle 4,868 confirmed NASA Exoplanet Archive host stars in 3D space">✦ NASA (4,868)</button>
         <button id="atlas-cmb-btn" class="chip-btn rs-accent" style="display:none;" title="Toggle Cosmic Microwave Background Horizon Shell">◎ CMB</button>
